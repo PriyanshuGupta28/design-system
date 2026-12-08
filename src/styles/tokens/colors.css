@@ -1,0 +1,97 @@
+/*
+ * Tier 2 — SEMANTIC COLOUR TOKENS (by intent, per theme)
+ * ------------------------------------------------------------------
+ * Components only ever use these (via Tailwind utilities generated in
+ * theme.css, e.g. `bg-primary text-primary-foreground`).
+ * Naming: --ds-color-{role}[-foreground]
+ *   {role}-foreground = text/icon colour that sits ON {role}.
+ * Every token MUST be defined for both light and dark.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ds-color-background: var(--palette-neutral-0);
+  --ds-color-foreground: var(--palette-neutral-950);
+
+  --ds-color-surface: var(--palette-neutral-50);
+  --ds-color-surface-foreground: var(--palette-neutral-950);
+  /* Card material: the hairline at the top and bottom of a lit surface. */
+  --ds-color-surface-edge: var(--palette-neutral-300);
+
+  --ds-color-muted: var(--palette-neutral-100);
+  --ds-color-muted-foreground: var(--palette-neutral-500);
+
+  /* No accent hue: "primary" is the ink colour, used for checked and filled controls. */
+  --ds-color-primary: var(--palette-neutral-950);
+  --ds-color-primary-hover: var(--palette-neutral-800);
+  --ds-color-primary-foreground: var(--palette-neutral-0);
+
+  --ds-color-secondary: var(--palette-neutral-200);
+  --ds-color-secondary-edge: var(--palette-neutral-400);
+  --ds-color-secondary-foreground: var(--palette-neutral-900);
+
+  --ds-color-danger: var(--palette-red-600);
+  --ds-color-danger-foreground: var(--palette-neutral-0);
+  /* Button material: bright on a white page, still dark enough for white text under the light. */
+  --ds-color-danger-solid: var(--palette-red-650);
+  --ds-color-danger-edge: var(--palette-red-700);
+
+  --ds-color-success: var(--palette-green-600);
+  --ds-color-success-foreground: var(--palette-neutral-0);
+
+  --ds-color-warning: var(--palette-amber-500);
+  --ds-color-warning-foreground: var(--palette-neutral-950);
+
+  --ds-color-border: var(--palette-neutral-200);
+  --ds-color-input: var(--palette-neutral-300);
+  --ds-color-ring: var(--palette-neutral-900);
+
+  --ds-color-overlay: var(--palette-neutral-950-a40);
+
+  /* Ink: the black material of the primary button. Same in both themes. */
+  --ds-color-ink: var(--palette-neutral-950);
+  --ds-color-ink-foreground: var(--palette-neutral-0);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ds-color-background: var(--palette-neutral-950);
+  --ds-color-foreground: var(--palette-neutral-50);
+
+  --ds-color-surface: var(--palette-neutral-900);
+  --ds-color-surface-foreground: var(--palette-neutral-50);
+  --ds-color-surface-edge: var(--palette-neutral-800);
+
+  --ds-color-muted: var(--palette-neutral-800);
+  --ds-color-muted-foreground: var(--palette-neutral-400);
+
+  --ds-color-primary: var(--palette-neutral-50);
+  --ds-color-primary-hover: var(--palette-neutral-200);
+  --ds-color-primary-foreground: var(--palette-neutral-950);
+
+  --ds-color-secondary: var(--palette-neutral-800);
+  --ds-color-secondary-edge: var(--palette-neutral-700);
+  --ds-color-secondary-foreground: var(--palette-neutral-50);
+
+  --ds-color-danger: var(--palette-red-500);
+  --ds-color-danger-foreground: var(--palette-neutral-0);
+  --ds-color-danger-solid: var(--palette-red-700);
+  --ds-color-danger-edge: var(--palette-red-900);
+
+  --ds-color-success: var(--palette-green-400);
+  --ds-color-success-foreground: var(--palette-neutral-950);
+
+  --ds-color-warning: var(--palette-amber-400);
+  --ds-color-warning-foreground: var(--palette-neutral-950);
+
+  --ds-color-border: var(--palette-neutral-800);
+  --ds-color-input: var(--palette-neutral-700);
+  --ds-color-ring: var(--palette-neutral-50);
+
+  --ds-color-overlay: var(--palette-black-a60);
+
+  --ds-color-ink: var(--palette-neutral-950);
+  --ds-color-ink-foreground: var(--palette-neutral-0);
+}

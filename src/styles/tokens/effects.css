@@ -1,0 +1,137 @@
+/*
+ * EFFECT TOKENS: gradients built from palette colours.
+ * Naming: --ds-effect-{material}-{part}  → Tailwind: bg-{material}-{part}
+ *
+ * The button family shares one idea: a surface lit from above, like a torch.
+ * Each material (ink, danger, secondary) has three parts:
+ *   sheen        light pooled at the top of the face, fading out below
+ *   sheen-hover  extra light layered on hover
+ *   rim          the faded line down the left and right edges
+ * The shape of the light is shared; only strength and colour change, so
+ * every variant lights up the same way. Strengths were chosen so the label
+ * keeps at least 4.5:1 contrast at every size, even on hover.
+ */
+:root,
+[data-theme="light"] {
+  /* radial-gradient size and position: wide ellipse centred above the top edge */
+  --ds-effect-light-origin: 130% 110% at 50% -10%;
+  /* Cards are big and vary in height, so their light has a fixed size instead. */
+  --ds-effect-glow-origin: ellipse 44rem 12rem at 50% -3rem;
+
+  --ds-effect-ink-sheen: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a45) 0%,
+    var(--palette-white-a14) 45%,
+    transparent 75%
+  );
+  --ds-effect-ink-sheen-hover: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a30) 0%,
+    transparent 70%
+  );
+  --ds-effect-ink-rim: linear-gradient(
+    to bottom,
+    var(--palette-white-a60),
+    transparent
+  );
+
+  /* Large surfaces (cards): a soft pool of light from above, and a side rim. */
+  --ds-effect-surface-glow: radial-gradient(
+    var(--ds-effect-glow-origin),
+    var(--palette-white-a85) 0%,
+    var(--palette-white-a45) 50%,
+    transparent 100%
+  );
+  --ds-effect-surface-rim: linear-gradient(
+    to bottom,
+    var(--palette-white-a85),
+    transparent
+  );
+  --ds-effect-ink-glow: radial-gradient(
+    var(--ds-effect-glow-origin),
+    var(--palette-white-a14) 0%,
+    var(--palette-white-a05) 50%,
+    transparent 100%
+  );
+
+  /* Light theme: the face is a brighter red, so the light is gentler to keep white text at 4.5:1. */
+  --ds-effect-danger-sheen: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a14) 0%,
+    var(--palette-white-a05) 45%,
+    transparent 75%
+  );
+  --ds-effect-danger-sheen-hover: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a10) 0%,
+    transparent 70%
+  );
+  --ds-effect-danger-rim: linear-gradient(
+    to bottom,
+    var(--palette-white-a60),
+    transparent
+  );
+
+  /* Light theme: a pale grey face, so the light is a bright white. */
+  --ds-effect-secondary-sheen: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a85) 0%,
+    var(--palette-white-a30) 45%,
+    transparent 75%
+  );
+  --ds-effect-secondary-sheen-hover: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a60) 0%,
+    transparent 70%
+  );
+  --ds-effect-secondary-rim: linear-gradient(
+    to bottom,
+    var(--palette-white-a85),
+    transparent
+  );
+}
+
+[data-theme="dark"] {
+  /* Dark theme: a deeper red face, so the light can be stronger. */
+  --ds-effect-danger-sheen: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a30) 0%,
+    var(--palette-white-a14) 45%,
+    transparent 75%
+  );
+  --ds-effect-danger-sheen-hover: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a22) 0%,
+    transparent 70%
+  );
+
+  --ds-effect-surface-glow: radial-gradient(
+    var(--ds-effect-glow-origin),
+    var(--palette-white-a10) 0%,
+    var(--palette-white-a05) 50%,
+    transparent 100%
+  );
+  --ds-effect-surface-rim: linear-gradient(
+    to bottom,
+    var(--palette-white-a22),
+    transparent
+  );
+
+  /* Dark theme: a dark grey face, so the light is much softer. */
+  --ds-effect-secondary-sheen: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a14) 0%,
+    var(--palette-white-a05) 45%,
+    transparent 75%
+  );
+  --ds-effect-secondary-sheen-hover: radial-gradient(
+    var(--ds-effect-light-origin),
+    var(--palette-white-a10) 0%,
+    transparent 70%
+  );
+  --ds-effect-secondary-rim: linear-gradient(
+    to bottom,
+    var(--palette-white-a30),
+    transparent
+  );
+}

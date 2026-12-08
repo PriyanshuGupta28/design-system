@@ -1,0 +1,65 @@
+import {
+  BookIcon,
+  InfoIcon,
+  LifeBuoyIcon,
+  MessageCircleMoreIcon,
+} from "lucide-react";
+import { Button } from "@/blueprints/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/blueprints/ui/dropdown-menu";
+
+export default function Dropdown16() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          aria-label="Open help menu"
+          className="rounded-full shadow-none"
+          size="icon"
+          variant="ghost"
+        >
+          <InfoIcon aria-hidden="true" size={16} />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="pb-2">
+        <DropdownMenuLabel>Looking for answers?</DropdownMenuLabel>
+        <DropdownMenuItem
+          asChild
+          className="cursor-pointer py-1 focus:bg-transparent focus:underline"
+        >
+          <a href="#">
+            <BookIcon aria-hidden="true" className="opacity-60" size={16} />
+            Guides
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          asChild
+          className="cursor-pointer py-1 focus:bg-transparent focus:underline"
+        >
+          <a href="#">
+            <LifeBuoyIcon aria-hidden="true" className="opacity-60" size={16} />
+            Help desk
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          asChild
+          className="cursor-pointer py-1 focus:bg-transparent focus:underline"
+        >
+          <a href="#">
+            <MessageCircleMoreIcon
+              aria-hidden="true"
+              className="opacity-60"
+              size={16}
+            />
+            Write to us
+          </a>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

@@ -1,0 +1,24 @@
+/*
+ * ELEVATION / SHADOW TOKENS
+ * Naming: --ds-shadow-{size}  → Tailwind: shadow-{size}
+ */
+:root {
+  --ds-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ds-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ds-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  /* Floating panels: a light edge on top, a tight contact shadow, a soft drop. */
+  --ds-shadow-popup: inset 0 1px 0 0 rgb(255 255 255 / 0.9), 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 8px 24px -4px rgb(0 0 0 / 0.14);
+  /* The grab handle: a hairline plus a soft contact shadow. */
+  --ds-shadow-thumb: 0 0 0 1px rgb(0 0 0 / 0.16), 0 1px 3px 0 rgb(0 0 0 / 0.22);
+  /* A slot pressed into the page: shade inside the top, light on the bottom lip. */
+  --ds-shadow-well: inset 0 1px 2px 0 rgb(0 0 0 / 0.07), 0 1px 0 0 rgb(255 255 255 / 0.9);
+}
+
+[data-theme="dark"] {
+  --ds-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --ds-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+  --ds-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+  --ds-shadow-popup: inset 0 1px 0 0 rgb(255 255 255 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 12px 32px -4px rgb(0 0 0 / 0.65);
+  --ds-shadow-thumb: 0 0 0 1px rgb(255 255 255 / 0.18), 0 1px 3px 0 rgb(0 0 0 / 0.6);
+  --ds-shadow-well: inset 0 1px 2px 0 rgb(0 0 0 / 0.6), 0 1px 0 0 rgb(255 255 255 / 0.06);
+}

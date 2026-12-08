@@ -1,0 +1,134 @@
+/*
+ * TAILWIND THEME BRIDGE
+ * ------------------------------------------------------------------
+ * Maps --ds-* tokens to Tailwind v4 theme variables so they become
+ * utilities (bg-primary, rounded-md, shadow-lg, duration-fast …).
+ *
+ * The default Tailwind colour palette is REMOVED (`--color-*: initial`)
+ * so `bg-blue-500`-style classes do not exist — only tokens can be used.
+ * When you add a token in tokens/*.css, map it here too.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-background: var(--ds-color-background);
+  --color-foreground: var(--ds-color-foreground);
+  --color-surface: var(--ds-color-surface);
+  --color-surface-foreground: var(--ds-color-surface-foreground);
+  --color-surface-edge: var(--ds-color-surface-edge);
+  --color-muted: var(--ds-color-muted);
+  --color-muted-foreground: var(--ds-color-muted-foreground);
+  --color-primary: var(--ds-color-primary);
+  --color-primary-hover: var(--ds-color-primary-hover);
+  --color-primary-foreground: var(--ds-color-primary-foreground);
+  --color-secondary: var(--ds-color-secondary);
+  --color-secondary-edge: var(--ds-color-secondary-edge);
+  --color-secondary-foreground: var(--ds-color-secondary-foreground);
+  --color-danger: var(--ds-color-danger);
+  --color-danger-solid: var(--ds-color-danger-solid);
+  --color-danger-edge: var(--ds-color-danger-edge);
+  --color-danger-foreground: var(--ds-color-danger-foreground);
+  --color-success: var(--ds-color-success);
+  --color-success-foreground: var(--ds-color-success-foreground);
+  --color-warning: var(--ds-color-warning);
+  --color-warning-foreground: var(--ds-color-warning-foreground);
+  --color-border: var(--ds-color-border);
+  --color-input: var(--ds-color-input);
+  --color-ring: var(--ds-color-ring);
+  --color-overlay: var(--ds-color-overlay);
+  --color-ink: var(--ds-color-ink);
+  --color-ink-foreground: var(--ds-color-ink-foreground);
+
+  --radius-none: var(--ds-radius-none);
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --radius-full: var(--ds-radius-full);
+  --radius-md-inner: var(--ds-radius-md-inner);
+  --radius-xl-inner: var(--ds-radius-xl-inner);
+
+  /* bg-{ink|danger|secondary}-{sheen|sheen-hover|rim}, bg-{ink|surface}-glow, bg-surface-rim */
+  --background-image-ink-sheen: var(--ds-effect-ink-sheen);
+  --background-image-ink-sheen-hover: var(--ds-effect-ink-sheen-hover);
+  --background-image-ink-rim: var(--ds-effect-ink-rim);
+  --background-image-ink-glow: var(--ds-effect-ink-glow);
+  --background-image-surface-glow: var(--ds-effect-surface-glow);
+  --background-image-surface-rim: var(--ds-effect-surface-rim);
+  --background-image-danger-sheen: var(--ds-effect-danger-sheen);
+  --background-image-danger-sheen-hover: var(--ds-effect-danger-sheen-hover);
+  --background-image-danger-rim: var(--ds-effect-danger-rim);
+  --background-image-secondary-sheen: var(--ds-effect-secondary-sheen);
+  --background-image-secondary-sheen-hover: var(--ds-effect-secondary-sheen-hover);
+  --background-image-secondary-rim: var(--ds-effect-secondary-rim);
+
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+  --shadow-lg: var(--ds-shadow-lg);
+  --shadow-well: var(--ds-shadow-well);
+  --shadow-popup: var(--ds-shadow-popup);
+  --shadow-thumb: var(--ds-shadow-thumb);
+
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+
+  --ease-standard: var(--ds-ease-standard);
+  --ease-emphasized: var(--ds-ease-emphasized);
+
+  /* Layout: h-header, top-header, h-below-header, w-sidebar, w-toc */
+  --spacing-header: var(--ds-layout-header-height);
+  --spacing-below-header: var(--ds-layout-below-header);
+  --spacing-sidebar: var(--ds-layout-sidebar-width);
+  --spacing-toc: var(--ds-layout-toc-width);
+  /* max-w-content, max-w-page */
+  --container-content: var(--ds-layout-content-width);
+  --container-page: var(--ds-layout-page-width);
+}
+
+/* Dark mode is driven by <html data-theme="dark">, not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* duration-fast / duration-normal / duration-slow */
+@utility duration-fast {
+  transition-duration: var(--ds-duration-fast);
+}
+@utility duration-normal {
+  transition-duration: var(--ds-duration-normal);
+}
+@utility duration-slow {
+  transition-duration: var(--ds-duration-slow);
+}
+
+/*
+ * Home page illustrations (keyframes in tokens/motion.css). All of them stop
+ * for people who ask for reduced motion and show their first frame.
+ */
+@utility animate-scan {
+  animation: ds-scan 5s var(--ds-ease-standard) infinite;
+}
+@utility animate-flow {
+  animation: ds-flow 1.2s linear infinite;
+}
+@utility animate-swap {
+  animation: ds-swap 5s ease-in-out infinite;
+}
+@utility animate-focus {
+  animation: ds-focus 4.5s ease-in-out infinite;
+}
+@utility animate-travel {
+  animation: ds-travel 4.5s var(--ds-ease-standard) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan,
+  .animate-flow,
+  .animate-swap,
+  .animate-focus,
+  .animate-travel {
+    animation: none;
+  }
+  .animate-focus:not([data-first]) {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,33 @@
+/*
+ * BASE STYLES: element defaults only (no classes).
+ */
+@layer base {
+  * {
+    border-color: var(--ds-color-border);
+  }
+
+  html {
+    font-family: var(--ds-font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Anchored headings land below the sticky header. Also read by useScrollSpy. */
+    scroll-padding-top: calc(var(--ds-layout-header-height) + 1.5rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    /* Required by Base UI so popup backdrops cover the viewport on iOS 26+ Safari. */
+    position: relative;
+    background-color: var(--ds-color-background);
+    color: var(--ds-color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ds-color-ring);
+    outline-offset: 2px;
+  }
+}

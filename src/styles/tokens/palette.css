@@ -1,0 +1,47 @@
+/*
+ * Tier 1 — PALETTE (raw values)
+ * ------------------------------------------------------------------
+ * The only place raw colour values live. NEVER use these directly in
+ * components; they are not exposed as Tailwind utilities on purpose.
+ * Semantic tokens (colors.css) reference these.
+ * Naming: --palette-{hue}-{step}  (step: 0, 50, 100 … 900, 950, 1000)
+ */
+:root {
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-50: #fafafa;
+  --palette-neutral-100: #f4f4f5;
+  --palette-neutral-200: #e4e4e7;
+  --palette-neutral-300: #d4d4d8;
+  --palette-neutral-400: #a1a1aa;
+  --palette-neutral-500: #71717a;
+  --palette-neutral-600: #52525b;
+  --palette-neutral-700: #3f3f46;
+  --palette-neutral-800: #27272a;
+  --palette-neutral-900: #18181b;
+  --palette-neutral-950: #09090b;
+
+  --palette-red-400: #f87171;
+  --palette-red-500: #ef4444;
+  --palette-red-600: #dc2626;
+  --palette-red-650: #cc2222;
+  --palette-red-700: #b91c1c;
+  --palette-red-900: #7f1d1d;
+
+  --palette-green-400: #4ade80;
+  --palette-green-600: #16a34a;
+
+  --palette-amber-400: #fbbf24;
+  --palette-amber-500: #f59e0b;
+
+  /* Translucent: naming --palette-{hue}-{step}-a{alpha} */
+  --palette-neutral-950-a40: rgb(9 9 11 / 0.4);
+  --palette-black-a60: rgb(0 0 0 / 0.6);
+  --palette-white-a05: rgb(255 255 255 / 0.05);
+  --palette-white-a10: rgb(255 255 255 / 0.1);
+  --palette-white-a14: rgb(255 255 255 / 0.14);
+  --palette-white-a22: rgb(255 255 255 / 0.22);
+  --palette-white-a30: rgb(255 255 255 / 0.3);
+  --palette-white-a45: rgb(255 255 255 / 0.45);
+  --palette-white-a60: rgb(255 255 255 / 0.6);
+  --palette-white-a85: rgb(255 255 255 / 0.85);
+}

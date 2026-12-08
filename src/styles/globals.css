@@ -1,0 +1,19 @@
+/*
+ * Global stylesheet — imported once in src/app/layout.tsx.
+ * Order matters: tailwind → tokens → theme bridge → base.
+ */
+@import "tailwindcss";
+
+@import "./tokens/palette.css";
+@import "./tokens/palette-blueprints.css";
+@import "./tokens/colors.css";
+@import "./tokens/radius.css";
+@import "./tokens/shadow.css";
+@import "./tokens/motion.css";
+@import "./tokens/typography.css";
+@import "./tokens/layout.css";
+@import "./tokens/effects.css";
+
+@import "./theme.css";
+@import "./blueprints.css";
+@import "./base.css";

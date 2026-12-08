@@ -1,0 +1,34 @@
+import { SettingsIcon } from "lucide-react";
+import { Button } from "@/blueprints/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/blueprints/ui/dropdown-menu";
+
+export default function SettingsMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          aria-label="Open edit menu"
+          className="rounded-full shadow-none"
+          size="icon"
+          variant="ghost"
+        >
+          <SettingsIcon
+            aria-hidden="true"
+            className="text-muted-foreground"
+            size={16}
+          />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="max-w-64">
+        <DropdownMenuItem>Look and feel</DropdownMenuItem>
+        <DropdownMenuItem>Defaults</DropdownMenuItem>
+        <DropdownMenuItem>Access keys</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

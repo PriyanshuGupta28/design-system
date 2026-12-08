@@ -1,0 +1,47 @@
+/**
+ * PRIMITIVES: single-purpose building blocks, usually one Base UI component.
+ * May import: @base-ui/react, @/lib, @/hooks, @/icons, @/types. Never other components.
+ */
+export * from "./accordion";
+export * from "./alert-dialog";
+export * from "./autocomplete";
+export * from "./avatar";
+export * from "./badge";
+export * from "./breadcrumb";
+export * from "./button";
+export * from "./card";
+export * from "./checkbox";
+export * from "./checkbox-group";
+export * from "./collapsible";
+export * from "./combobox";
+export * from "./context-menu";
+export * from "./dialog";
+export * from "./drawer";
+export * from "./field";
+export * from "./fieldset";
+export * from "./form";
+export * from "./input";
+export * from "./menu";
+export * from "./menubar";
+export * from "./meter";
+export * from "./navigation-menu";
+export * from "./number-field";
+export * from "./otp-field";
+export * from "./pagination";
+export * from "./popover";
+export * from "./preview-card";
+export * from "./progress";
+export * from "./radio-group";
+export * from "./scroll-area";
+export * from "./select";
+export * from "./separator";
+export * from "./slider";
+export * from "./switch";
+export * from "./table";
+export * from "./tabs";
+export * from "./textarea";
+export * from "./toast";
+export * from "./toggle";
+export * from "./toggle-group";
+export * from "./toolbar";
+export * from "./tooltip";

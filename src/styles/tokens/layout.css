@@ -1,0 +1,14 @@
+/*
+ * LAYOUT TOKENS: page chrome dimensions shared by every layout.
+ * Naming: --ds-layout-{name}
+ * Tailwind: h-header, top-header, h-below-header, w-sidebar, w-toc,
+ *           max-w-content, max-w-page  (see theme.css)
+ */
+:root {
+  --ds-layout-header-height: 3.5rem;
+  --ds-layout-below-header: calc(100dvh - var(--ds-layout-header-height));
+  --ds-layout-sidebar-width: 16rem;
+  --ds-layout-toc-width: 14rem;
+  --ds-layout-content-width: 48rem;
+  --ds-layout-page-width: 90rem;
+}
