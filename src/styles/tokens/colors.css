@@ -51,6 +51,7 @@
 
   /* Ink: the black material of the primary button. Same in both themes. */
   --ds-color-ink: var(--palette-neutral-950);
+  --ds-color-ink-edge: var(--palette-neutral-950);
   --ds-color-ink-foreground: var(--palette-neutral-0);
 }
 
@@ -92,6 +93,8 @@
 
   --ds-color-overlay: var(--palette-black-a60);
 
-  --ds-color-ink: var(--palette-neutral-950);
+  /* Dark: the ink face is lifted off the near-black page and gets a grey edge, so the button keeps its outline. */
+  --ds-color-ink: var(--palette-neutral-900);
+  --ds-color-ink-edge: var(--palette-neutral-600);
   --ds-color-ink-foreground: var(--palette-neutral-0);
 }

@@ -7,4 +7,5 @@
 :root {
   --ds-font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ds-font-hand: var(--font-caveat), cursive;
 }

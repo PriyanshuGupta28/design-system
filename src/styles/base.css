@@ -20,14 +20,35 @@
   }
 
   body {
-    /* Required by Base UI so popup backdrops cover the viewport on iOS 26+ Safari. */
-    position: relative;
     background-color: var(--ds-color-background);
     color: var(--ds-color-foreground);
+  }
+
+  /*
+   * Base UI needs a positioned body so popup backdrops cover the viewport on
+   * iOS 26+ Safari. Only there: a positioned body that is taller than the
+   * viewport makes React Aria place popovers far off-screen when they flip
+   * above their trigger (the blueprints' date pickers).
+   */
+  @supports (-webkit-touch-callout: none) {
+    body {
+      position: relative;
+    }
   }
 
   :focus-visible {
     outline: 2px solid var(--ds-color-ring);
     outline-offset: 2px;
+  }
+
+  /*
+   * House icon style for the blueprints' lucide icons, so every icon in the
+   * app matches src/icons: a 1.75 stroke and an "echo", a faint copy pushed
+   * 1.5px down-right. A drop-shadow with no blur follows the drawn shapes.
+   * `data-no-echo` opts an icon out (e.g. tiny inline marks).
+   */
+  svg.lucide:not([data-no-echo]) {
+    stroke-width: 1.75;
+    filter: drop-shadow(1.5px 1.5px 0 color-mix(in oklab, currentColor 25%, transparent));
   }
 }

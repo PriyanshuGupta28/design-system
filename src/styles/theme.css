@@ -39,6 +39,7 @@
   --color-ring: var(--ds-color-ring);
   --color-overlay: var(--ds-color-overlay);
   --color-ink: var(--ds-color-ink);
+  --color-ink-edge: var(--ds-color-ink-edge);
   --color-ink-foreground: var(--ds-color-ink-foreground);
 
   --radius-none: var(--ds-radius-none);
@@ -51,6 +52,7 @@
   --radius-xl-inner: var(--ds-radius-xl-inner);
 
   /* bg-{ink|danger|secondary}-{sheen|sheen-hover|rim}, bg-{ink|surface}-glow, bg-surface-rim */
+  --background-image-hue-wheel: var(--ds-effect-hue-wheel);
   --background-image-ink-sheen: var(--ds-effect-ink-sheen);
   --background-image-ink-sheen-hover: var(--ds-effect-ink-sheen-hover);
   --background-image-ink-rim: var(--ds-effect-ink-rim);
@@ -73,6 +75,7 @@
 
   --font-sans: var(--ds-font-sans);
   --font-mono: var(--ds-font-mono);
+  --font-hand: var(--ds-font-hand);
 
   --ease-standard: var(--ds-ease-standard);
   --ease-emphasized: var(--ds-ease-emphasized);
@@ -120,7 +123,72 @@
 @utility animate-travel {
   animation: ds-travel 4.5s var(--ds-ease-standard) infinite;
 }
+/*
+ * Blueprint drawing utilities for scroll-revealed SVGs (app/_components/blueprint).
+ * A `Reveal` ancestor sets data-revealed="true" once it is on screen. `bp-draw`
+ * is for a <path> with pathLength={1}: it draws itself on. `bp-fade` rises and
+ * fades in. Both read --bp-delay (ms) so a drawing builds up line by line.
+ */
+@utility bp-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.16, 1, 0.3, 1) var(--bp-delay, 0ms);
+  :where([data-revealed="true"]) & {
+    stroke-dashoffset: 0;
+  }
+}
+@utility bp-fade {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 800ms ease-out var(--bp-delay, 0ms),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--bp-delay, 0ms);
+  :where([data-revealed="true"]) & {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Outlined text (an SVG <text> has no pathLength): a long dash that retracts. */
+@utility bp-draw-text {
+  stroke-dasharray: 2600;
+  stroke-dashoffset: 2600;
+  transition: stroke-dashoffset 3200ms cubic-bezier(0.16, 1, 0.3, 1) var(--bp-delay, 0ms);
+  :where([data-revealed="true"]) & {
+    stroke-dashoffset: 0;
+  }
+}
+@utility animate-orbit {
+  animation: ds-orbit 80s linear infinite;
+}
+@utility animate-caret {
+  animation: ds-caret 1s steps(1) infinite;
+}
+@utility animate-blink {
+  animation: ds-blink 5s ease-in-out infinite;
+}
+@utility animate-ping-ring {
+  animation: ds-ping 2.8s ease-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
+  .bp-draw {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .bp-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bp-draw-text {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .animate-orbit,
+  .animate-caret,
+  .animate-blink,
+  .animate-ping-ring {
+    animation: none;
+  }
   .animate-scan,
   .animate-flow,
   .animate-swap,

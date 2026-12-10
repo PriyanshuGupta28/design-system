@@ -20,6 +20,16 @@
   --palette-neutral-900: #18181b;
   --palette-neutral-950: #09090b;
 
+  /* Hue wheel stops for the theme customiser's "any colour" swatch. */
+  --palette-hue-1: #f43f5e;
+  --palette-hue-2: #f59e0b;
+  --palette-hue-3: #84cc16;
+  --palette-hue-4: #10b981;
+  --palette-hue-5: #06b6d4;
+  --palette-hue-6: #3b82f6;
+  --palette-hue-7: #8b5cf6;
+  --palette-hue-8: #d946ef;
+
   --palette-red-400: #f87171;
   --palette-red-500: #ef4444;
   --palette-red-600: #dc2626;

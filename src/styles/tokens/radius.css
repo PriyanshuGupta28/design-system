@@ -1,15 +1,16 @@
 /*
  * RADIUS TOKENS
+ * Square by default: the theme customiser (and your own :root) rounds it.
  * Naming: --ds-radius-{size}  → Tailwind: rounded-{size}
  */
 :root {
   --ds-radius-none: 0;
-  --ds-radius-sm: 0.25rem;
-  --ds-radius-md: 0.5rem;
-  --ds-radius-lg: 0.75rem;
-  --ds-radius-xl: 1rem;
+  --ds-radius-sm: 0;
+  --ds-radius-md: 0;
+  --ds-radius-lg: 0;
+  --ds-radius-xl: 0;
   --ds-radius-full: 9999px;
   /* Inside a 1px ring: keeps nested corners concentric. */
-  --ds-radius-md-inner: calc(var(--ds-radius-md) - 1px);
-  --ds-radius-xl-inner: calc(var(--ds-radius-xl) - 1px);
+  --ds-radius-md-inner: max(0rem, calc(var(--ds-radius-md) - 1px));
+  --ds-radius-xl-inner: max(0rem, calc(var(--ds-radius-xl) - 1px));
 }

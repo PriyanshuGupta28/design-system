@@ -59,7 +59,7 @@ Adding a `--spacing-*`, `--container-*`, `--ease-*`, `--radius-*` or
 registered is mistaken for a colour and silently deletes the element's
 `bg-{colour}` class.**
 
-`--radius-md-inner` (`radius - 1px`) is for a layer inside a 1px ring, so nested
+`--radius-md-inner` (`max(0, radius - 1px)`; radii are `0` by default, see tokens/radius.css) is for a layer inside a 1px ring, so nested
 corners stay concentric.
 
 Layout tokens map to Tailwind's `--spacing-*` namespace (for `h-*`, `w-*`,

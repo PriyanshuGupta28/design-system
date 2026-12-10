@@ -29,6 +29,8 @@
     var(--palette-white-a30) 0%,
     transparent 70%
   );
+  /* The "any colour" swatch of the theme customiser. */
+  --ds-effect-hue-wheel: conic-gradient(from 90deg, var(--palette-hue-1), var(--palette-hue-2), var(--palette-hue-3), var(--palette-hue-4), var(--palette-hue-5), var(--palette-hue-6), var(--palette-hue-7), var(--palette-hue-8), var(--palette-hue-1));
   --ds-effect-ink-rim: linear-gradient(
     to bottom,
     var(--palette-white-a60),
