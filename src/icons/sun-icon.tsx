@@ -1,10 +1,11 @@
-import { IconBase, type IconProps } from "./icon-base";
+import { ECHO_FILL, IconBase, type IconProps } from "./icon-base";
 
 export function SunIcon(props: IconProps) {
   return (
     <IconBase {...props}>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      <circle cx="11" cy="11" r="3.5" {...ECHO_FILL} />
+      <circle cx="11" cy="11" r="3.5" />
+      <path d="M11 2v1.5M11 18.5V20M4.6 4.6l1 1M16.4 16.4l1 1M2 11h1.5M18.5 11H20M4.6 17.4l1-1M16.4 5.6l1-1" />
     </IconBase>
   );
 }

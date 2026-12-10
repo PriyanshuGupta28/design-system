@@ -1,10 +1,11 @@
-import { IconBase, type IconProps } from "./icon-base";
+import { ECHO_FILL, IconBase, type IconProps } from "./icon-base";
 
 export function CopyIcon(props: IconProps) {
   return (
     <IconBase {...props}>
-      <rect width="14" height="14" x="8" y="8" rx="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      <rect x="8" y="8" width="12" height="12" rx="3.5" {...ECHO_FILL} />
+      <rect x="8" y="8" width="12" height="12" rx="3.5" />
+      <path d="M15.5 4.5A1.5 1.5 0 0 0 14 3H6.5A3.5 3.5 0 0 0 3 6.5V14a1.5 1.5 0 0 0 1.5 1.5" />
     </IconBase>
   );
 }

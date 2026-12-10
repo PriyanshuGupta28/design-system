@@ -1,9 +1,11 @@
-import { IconBase, type IconProps } from "./icon-base";
+import { Echo, IconBase, type IconProps } from "./icon-base";
 
 export function PlusIcon(props: IconProps) {
   return (
     <IconBase {...props}>
-      <path d="M12 5v14M5 12h14" />
+      <Echo>
+        <path d="M11 4v14M4 11h14" />
+      </Echo>
     </IconBase>
   );
 }

@@ -1,9 +1,11 @@
-import { IconBase, type IconProps } from "./icon-base";
+import { Echo, IconBase, type IconProps } from "./icon-base";
 
 export function CloseIcon(props: IconProps) {
   return (
     <IconBase {...props}>
-      <path d="M18 6 6 18M6 6l12 12" />
+      <Echo>
+        <path d="M5 5l12 12M17 5 5 17" />
+      </Echo>
     </IconBase>
   );
 }

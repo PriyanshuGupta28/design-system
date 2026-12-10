@@ -1,11 +1,11 @@
-import { IconBase, type IconProps } from "./icon-base";
+import { ECHO_FILL, IconBase, type IconProps } from "./icon-base";
 
 export function XCircleIcon(props: IconProps) {
   return (
     <IconBase {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <path d="m15 9-6 6" />
-      <path d="m9 9 6 6" />
+      <circle cx="11" cy="11" r="8.5" {...ECHO_FILL} />
+      <circle cx="11" cy="11" r="8.5" />
+      <path d="m8 8 6 6M14 8l-6 6" />
     </IconBase>
   );
 }

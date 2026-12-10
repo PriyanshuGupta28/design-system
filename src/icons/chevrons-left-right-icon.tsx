@@ -1,9 +1,12 @@
-import { IconBase, type IconProps } from "./icon-base";
+import { Echo, IconBase, type IconProps } from "./icon-base";
 
 export function ChevronsLeftRightIcon(props: IconProps) {
   return (
     <IconBase {...props}>
-      <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
+      <Echo>
+        <path d="m8 6-4 5 4 5" />
+        <path d="m14 6 4 5-4 5" />
+      </Echo>
     </IconBase>
   );
 }

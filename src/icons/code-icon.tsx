@@ -1,9 +1,12 @@
-import { IconBase, type IconProps } from "./icon-base";
+import { Echo, IconBase, type IconProps } from "./icon-base";
 
 export function CodeIcon(props: IconProps) {
   return (
     <IconBase {...props}>
-      <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+      <Echo>
+        <path d="m7.5 6-5 5 5 5" />
+        <path d="m14.5 6 5 5-5 5" />
+      </Echo>
     </IconBase>
   );
 }
