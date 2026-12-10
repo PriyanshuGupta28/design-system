@@ -1,5 +1,5 @@
 /**
- * Public API of the design system. App code imports from here:
+ * Public API of Vane. App code imports from here:
  *   import { Button } from "@/components";
  * Inside the design system, import from the tier instead
  * (e.g. "@/components/primitives") to avoid circular imports.

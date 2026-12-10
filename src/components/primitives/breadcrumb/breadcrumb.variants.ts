@@ -25,7 +25,7 @@ export const breadcrumbPageVariants = createVariants({
 });
 
 export const breadcrumbSeparatorVariants = createVariants({
-  base: "[&>svg]:size-3.5",
+  base: "inline-flex items-center [&>svg]:size-3.5",
   variants: {},
 });
 

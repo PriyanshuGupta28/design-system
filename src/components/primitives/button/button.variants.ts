@@ -19,11 +19,27 @@ import { createVariants } from "@/lib/utils";
  */
 
 /** Frame parts shared by every lit material. */
-const litFrame = "border-y px-px forced-colors:border";
+const litFrame = [
+  "border-y px-px forced-colors:border",
+  // Segments of a joined group (the caller squares them with `rounded-none`):
+  // only the group's two outer ends keep the side gutter, so the seam between
+  // neighbours is a single line, and the focus ring is drawn inside the segment.
+  // `-of-type`, not `-child`: an open menu or popover adds focus-guard spans
+  // after its trigger, which would stop the trigger counting as the last child.
+  "[&.rounded-none:not(:first-of-type)]:pl-0 [&.rounded-none:not(:last-of-type)]:pr-0",
+  // One squared side (`rounded-s-none`, `rounded-e-none`) abuts a neighbour: no gutter there.
+  "[&.rounded-s-none]:pl-0 [&.rounded-e-none]:pr-0",
+  "[&.rounded-none:first-of-type]:rounded-s-md [&.rounded-none:last-of-type]:rounded-e-md",
+  "[&.rounded-none]:focus-visible:-outline-offset-2",
+].join(" ");
 
 /** Face parts shared by every lit material (colours are added per variant). */
 const litFace = [
   "overflow-hidden rounded-md-inner",
+  // The face follows a radius the caller sets on the frame: pill, square, or
+  // squared with only the outer corners of a joined group rounded (`inherit`).
+  "group-[.rounded-full]/btn:rounded-full group-[.rounded-none]/btn:rounded-[inherit]",
+  "group-[.rounded-s-none]/btn:rounded-s-none group-[.rounded-e-none]/btn:rounded-e-none",
   "before:absolute before:inset-0 before:opacity-0",
   "before:transition-opacity before:duration-fast before:ease-standard",
   "group-hover/btn:before:opacity-100 group-data-disabled/btn:before:opacity-0",
@@ -42,7 +58,7 @@ export const buttonVariants = createVariants({
   ].join(" "),
   variants: {
     variant: {
-      primary: `${litFrame} border-ink bg-ink bg-ink-rim text-ink-foreground`,
+      primary: `${litFrame} border-ink-edge bg-ink-edge bg-ink-rim text-ink-foreground`,
       secondary: `${litFrame} border-secondary-edge bg-secondary-edge bg-secondary-rim text-secondary-foreground`,
       danger: `${litFrame} border-danger-edge bg-danger-edge bg-danger-rim text-danger-foreground`,
       outline:
@@ -96,7 +112,13 @@ export const buttonFaceVariants = createVariants({
  * For `link`, a real underline fades in on hover and keyboard focus.
  */
 export const buttonContentVariants = createVariants({
-  base: "relative z-10 inline-flex items-center justify-center gap-2",
+  base: [
+    "relative z-10 inline-flex items-center justify-center gap-2",
+    // A caller can ask the frame for `justify-between` / `justify-start` (select-style
+    // triggers); the label then fills the face and follows it.
+    "group-[.justify-between]/btn:w-full group-[.justify-between]/btn:justify-between",
+    "group-[.justify-start]/btn:w-full group-[.justify-start]/btn:justify-start",
+  ].join(" "),
   variants: {
     variant: {
       primary: "",

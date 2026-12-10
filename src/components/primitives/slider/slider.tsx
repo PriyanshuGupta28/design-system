@@ -11,6 +11,7 @@ import {
   sliderControlVariants,
   sliderIndicatorVariants,
   sliderLabelVariants,
+  sliderThumbTooltipVariants,
   sliderThumbVariants,
   sliderTrackVariants,
   sliderValueVariants,
@@ -34,6 +35,7 @@ import {
 export function Slider<Value extends number | readonly number[]>({
   getAriaLabel,
   getAriaValueText,
+  thumbTooltip,
   className,
   children,
   ...props
@@ -44,6 +46,8 @@ export function Slider<Value extends number | readonly number[]>({
   return (
     <BaseSlider.Root
       data-slot="slider"
+      // Keep the wide thumbs inside the control at min and max.
+      thumbAlignment="edge"
       className={composeClassName(sliderVariants(), className)}
       {...props}
     >
@@ -68,7 +72,17 @@ export function Slider<Value extends number | readonly number[]>({
               getAriaValueText={getAriaValueText}
               data-slot="slider-thumb"
               className={sliderThumbVariants()}
-            />
+            >
+              {thumbTooltip ? (
+                <BaseSlider.Value
+                  data-slot="slider-thumb-tooltip"
+                  aria-hidden="true"
+                  className={sliderThumbTooltipVariants()}
+                >
+                  {(_formatted, thumbValues) => thumbTooltip(thumbValues[index] ?? 0)}
+                </BaseSlider.Value>
+              ) : null}
+            </BaseSlider.Thumb>
           ))}
         </BaseSlider.Track>
       </BaseSlider.Control>

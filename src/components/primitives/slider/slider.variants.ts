@@ -41,6 +41,7 @@ export const sliderThumbVariants = createVariants({
     "data-[orientation=vertical]:h-8 data-[orientation=vertical]:w-5",
     "data-[orientation=vertical]:after:h-2.5 data-[orientation=vertical]:after:w-0.5",
     "transition-shadow duration-fast ease-standard",
+    "group/thumb",
     // The focusable element is the nested <input type="range">.
     focusRingWithin,
     "data-disabled:cursor-not-allowed",
@@ -55,5 +56,19 @@ export const sliderLabelVariants = createVariants({
 
 export const sliderValueVariants = createVariants({
   base: "text-sm tabular-nums text-muted-foreground",
+  variants: {},
+});
+
+/** Value bubble above a thumb: visible only while dragging or keyboard-focused. */
+export const sliderThumbTooltipVariants = createVariants({
+  base: [
+    "pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2",
+    "rounded-md bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background shadow-md",
+    // Upright sliders put the bubble beside the thumb.
+    "group-data-[orientation=vertical]/thumb:top-1/2 group-data-[orientation=vertical]/thumb:bottom-auto group-data-[orientation=vertical]/thumb:left-full",
+    "group-data-[orientation=vertical]/thumb:mb-0 group-data-[orientation=vertical]/thumb:ml-2 group-data-[orientation=vertical]/thumb:translate-x-0 group-data-[orientation=vertical]/thumb:-translate-y-1/2",
+    "opacity-0 transition-opacity duration-fast ease-standard",
+    "group-data-dragging/thumb:opacity-100 group-has-focus-visible/thumb:opacity-100",
+  ].join(" "),
   variants: {},
 });

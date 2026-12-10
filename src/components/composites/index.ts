@@ -3,3 +3,4 @@
  * form-field…). May import: primitives + everything primitives may import.
  */
 export * from "./theme-switcher";
+export * from "./theme-customizer";

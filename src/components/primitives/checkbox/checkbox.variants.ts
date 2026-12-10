@@ -3,7 +3,7 @@ import { createVariants } from "@/lib/utils";
 
 export const checkboxVariants = createVariants({
   base: [
-    "inline-flex size-4 shrink-0 items-center justify-center rounded-sm",
+    "inline-flex size-4 shrink-0 items-center justify-center rounded-sm align-middle",
     "border border-input bg-background text-primary-foreground",
     "transition-colors duration-fast ease-standard",
     "data-checked:border-primary data-checked:bg-primary",
