@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Button,
@@ -17,10 +16,9 @@ import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 import { CollapsibleControlledExample } from "./_examples/collapsible-controlled";
 
-export const metadata: Metadata = {
-  title: "Collapsible",
-  description: "Shows and hides one panel.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("collapsible");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -40,6 +38,7 @@ const API: readonly ApiRow[] = [
 export default function CollapsiblePage() {
   return (
     <DocsPage
+      slug="collapsible"
       title="Collapsible"
       description="Shows and hides one panel. Built on Base UI Collapsible."
       toc={Object.values(SECTIONS)}
@@ -78,8 +77,6 @@ export default function CollapsiblePage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

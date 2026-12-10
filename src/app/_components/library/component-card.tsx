@@ -39,7 +39,7 @@ export function ComponentCard({ title, href, description }: { title: string; hre
             <ComponentThumbnail slug={slug} />
           </div>
         </div>
-        <div className="flex flex-col gap-1 px-1 pt-3 pb-1">
+        <div className="flex flex-col items-center gap-1 px-1 pt-3 pb-1 text-center">
           <h3 className="font-medium tracking-tight">
             <Link
               href={href}

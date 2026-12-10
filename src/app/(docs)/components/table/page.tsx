@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Table,
@@ -19,10 +18,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Table",
-  description: "A semantic data table.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("table");
 
 const SECTIONS = {
   accessibility: { id: "accessibility", title: "Accessibility" },
@@ -39,6 +37,7 @@ const ROWS = [
 export default function TablePage() {
   return (
     <DocsPage
+      slug="table"
       title="Table"
       description="A semantic data table inside a horizontal scroll wrapper. Plain markup, so it works in Server Components."
       toc={Object.values(SECTIONS)}
@@ -86,8 +85,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
         </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.accessibility}>
         <ul className="flex list-disc flex-col gap-2 pl-5 text-muted-foreground">

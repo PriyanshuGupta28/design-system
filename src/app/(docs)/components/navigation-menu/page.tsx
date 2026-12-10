@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import {
@@ -20,10 +19,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Navigation Menu",
-  description: "Site navigation with rich dropdown panels.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("navigation-menu");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -82,6 +80,7 @@ const API: readonly ApiRow[] = [
 export default function NavigationMenuPage() {
   return (
     <DocsPage
+      slug="navigation-menu"
       title="Navigation Menu"
       description="Site navigation whose items reveal rich panels on hover or click. Built on Base UI Navigation Menu."
       toc={Object.values(SECTIONS)}
@@ -220,8 +219,6 @@ export default function NavigationMenuPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

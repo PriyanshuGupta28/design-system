@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Field, FieldDescription, Slider, SliderLabel, SliderValue } from "@/components";
 
@@ -13,10 +12,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 import { SliderControlledExample } from "./_examples/slider-controlled";
 import { SliderRangeExample } from "./_examples/slider-range";
 
-export const metadata: Metadata = {
-  title: "Slider",
-  description: "Picks a value or a range by dragging.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("slider");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -43,6 +41,7 @@ const API: readonly ApiRow[] = [
 export default function SliderPage() {
   return (
     <DocsPage
+      slug="slider"
       title="Slider"
       description="Picks a value or a range by dragging. Built on Base UI Slider."
       toc={Object.values(SECTIONS)}
@@ -73,8 +72,6 @@ export default function SliderPage() {
                 </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

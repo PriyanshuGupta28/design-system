@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Accordion,
@@ -15,10 +14,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Accordion",
-  description: "Stacked headings that expand their panels.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("accordion");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -43,6 +41,7 @@ const API: readonly ApiRow[] = [
 export default function AccordionPage() {
   return (
     <DocsPage
+      slug="accordion"
       title="Accordion"
       description="Stacked headings that expand their panels. Built on Base UI Accordion."
       toc={Object.values(SECTIONS)}
@@ -95,8 +94,6 @@ export default function AccordionPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

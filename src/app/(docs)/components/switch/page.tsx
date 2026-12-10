@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Field,
@@ -18,10 +17,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 
 import { SwitchControlledExample } from "./_examples/switch-controlled";
 
-export const metadata: Metadata = {
-  title: "Switch",
-  description: "Turns a setting on or off immediately.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("switch");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -39,6 +37,7 @@ const API = [
 export default function SwitchPage() {
   return (
     <DocsPage
+      slug="switch"
       title="Switch"
       description="Turns a setting on or off immediately. Built on Base UI Switch."
       toc={Object.values(SECTIONS)}
@@ -67,8 +66,6 @@ export default function SwitchPage() {
         </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.states}>
         <FormPreview>

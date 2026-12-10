@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Button,
@@ -27,10 +26,9 @@ import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 import { ContextMenuCheckboxRadioExample } from "./_examples/context-menu-checkbox-radio";
 
-export const metadata: Metadata = {
-  title: "Context Menu",
-  description: "A menu opened by right-click or long-press.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("context-menu");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -121,6 +119,7 @@ const API: readonly ApiRow[] = [
 export default function ContextMenuPage() {
   return (
     <DocsPage
+      slug="context-menu"
       title="Context Menu"
       description="A menu opened by right-click or long-press on an area. Built on Base UI Context Menu."
       toc={Object.values(SECTIONS)}
@@ -157,8 +156,6 @@ export default function ContextMenuPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

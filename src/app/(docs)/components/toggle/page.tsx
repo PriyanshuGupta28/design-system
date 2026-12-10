@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Toggle } from "@/components";
 import { MenuIcon, MoonIcon } from "@/icons";
@@ -13,10 +12,9 @@ import { DocsSection } from "../../../_components/docs/docs-section";
 
 import { ToggleControlledExample } from "./_examples/toggle-controlled";
 
-export const metadata: Metadata = {
-  title: "Toggle",
-  description: "A two-state button that can be on or off.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("toggle");
 
 const SECTIONS = {
   variants: { id: "variants", title: "Variants" },
@@ -40,6 +38,7 @@ const API: readonly ApiRow[] = [
 export default function TogglePage() {
   return (
     <DocsPage
+      slug="toggle"
       title="Toggle"
       description="A two-state button that can be on or off. Built on Base UI Toggle."
       toc={Object.values(SECTIONS)}
@@ -60,8 +59,6 @@ export default function TogglePage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.variants} description="The pressed state fills the toggle with the muted token in both variants.">
         <ComponentPreview>

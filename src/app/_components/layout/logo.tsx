@@ -1,16 +1,25 @@
 import { cn } from "@/lib/utils";
 
-/** The mark: a small lit button, with a dot of ink in its face. */
+/**
+ * The Vane mark, "Shutter": four tiles turned a quarter each around a square
+ * opening, fading as they go round like the blades of a vane or an iris.
+ * Keep it in sync with `src/app/icon.svg` (the favicon), which hard-codes the same shapes.
+ */
 export function Logo({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "relative inline-flex size-6 items-center justify-center rounded-lg border-y border-secondary-edge bg-secondary bg-secondary-sheen shadow-sm",
+        "inline-flex size-8 items-center justify-center rounded-[28%] bg-primary text-background shadow-sm",
         className,
       )}
     >
-      <span className="size-2 rounded-full bg-primary" />
+      <svg viewBox="0 0 24 24" fill="currentColor" className="size-[70%]">
+        <rect x="3" y="3" width="11" height="7" rx="2.2" />
+        <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(90 12 12)" opacity={0.75} />
+        <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(180 12 12)" opacity={0.5} />
+        <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(270 12 12)" opacity={0.3} />
+      </svg>
     </span>
   );
 }

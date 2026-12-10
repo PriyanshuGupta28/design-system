@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components";
 
@@ -10,10 +9,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Avatar",
-  description: "A user image with a fallback.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("avatar");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -34,6 +32,7 @@ const API: readonly ApiRow[] = [
 export default function AvatarPage() {
   return (
     <DocsPage
+      slug="avatar"
       title="Avatar"
       description="A user image with a fallback. Built on Base UI Avatar."
       toc={Object.values(SECTIONS)}
@@ -60,8 +59,6 @@ export default function AvatarPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

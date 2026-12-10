@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Button,
@@ -19,10 +18,9 @@ import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 import { DrawerControlledExample } from "./_examples/drawer-controlled";
 
-export const metadata: Metadata = {
-  title: "Drawer",
-  description: "A panel that slides in from the edge.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("drawer");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -55,6 +53,7 @@ const API = [
 export default function DrawerPage() {
   return (
     <DocsPage
+      slug="drawer"
       title="Drawer"
       description="A panel that slides in from the edge, with swipe to dismiss. Built on Base UI Drawer."
       toc={Object.values(SECTIONS)}
@@ -87,8 +86,6 @@ export default function DrawerPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

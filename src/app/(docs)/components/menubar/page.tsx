@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Menu,
@@ -25,10 +24,9 @@ import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 import { MenubarControlledExample } from "./_examples/menubar-controlled";
 
-export const metadata: Metadata = {
-  title: "Menubar",
-  description: "A horizontal bar of application menus.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("menubar");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -63,6 +61,7 @@ const API: readonly ApiRow[] = [
 export default function MenubarPage() {
   return (
     <DocsPage
+      slug="menubar"
       title="Menubar"
       description="A horizontal bar of application menus with arrow-key navigation between them. Built on Base UI Menubar; the menus are our Menu parts."
       toc={Object.values(SECTIONS)}
@@ -159,8 +158,6 @@ export default function MenubarPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

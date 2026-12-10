@@ -237,7 +237,7 @@ export function registryItem(name: string): RegistryItem | null {
     name,
     type: "registry:file",
     title,
-    description: `${title} from the design system.`,
+    description: `${title} from Vane.`,
     dependencies: packagesOf(files),
     registryDependencies: [`${SITE_URL}/r/foundation.json`],
     files,

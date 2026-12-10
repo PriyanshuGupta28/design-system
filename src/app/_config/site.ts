@@ -4,9 +4,9 @@ import type { NavItem } from "./navigation.types";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const SITE = {
-  name: "Design System",
+  name: "Vane",
   description:
-    "An accessible, token-driven React design system built on Base UI, structured for people and AI agents.",
+    "Vane is a React design system with ready-made components and blueprints. Retheme it with tokens, make it yours, and let people and AI agents extend it.",
 } as const;
 
 /** Top-level links in the site header. */

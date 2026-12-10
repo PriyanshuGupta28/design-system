@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { ApiTable } from "../../../_components/docs/api-table";
 import { CodeBlock } from "../../../_components/docs/code-block";
@@ -10,10 +9,9 @@ import { DocsSection } from "../../../_components/docs/docs-section";
 import { AlertDialogAsyncExample } from "./_examples/alert-dialog-async";
 import { AlertDialogDeleteExample } from "./_examples/alert-dialog-delete";
 
-export const metadata: Metadata = {
-  title: "Alert Dialog",
-  description: "A modal that requires a decision.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("alert-dialog");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -39,6 +37,7 @@ const API = [
 export default function AlertDialogPage() {
   return (
     <DocsPage
+      slug="alert-dialog"
       title="Alert Dialog"
       description="A modal that requires a decision. Built on Base UI AlertDialog."
       toc={Object.values(SECTIONS)}
@@ -86,8 +85,6 @@ export default function AlertDialogPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

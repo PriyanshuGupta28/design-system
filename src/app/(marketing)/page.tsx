@@ -1,29 +1,35 @@
-import Link from "next/link";
-
-import { Badge, ButtonLink } from "@/components";
 import { BLUEPRINT_COUNT } from "@/blueprints/registry";
 
-import { AgentCards } from "../_components/home/agent-cards";
-import { ComponentTiles } from "../_components/home/component-tiles";
-import { HeroDiagram } from "../_components/home/hero-diagram";
-import { CornerMarks, Section } from "../_components/home/marks";
-import { Workflow } from "../_components/home/workflow";
+import { AgentsBackdrop, BlueprintsBackdrop, LibraryBackdrop, LoopBackdrop } from "../_components/blueprint/backdrops";
+import { AgentFigures } from "../_components/home/agent-figures";
+import { BlueprintsTeaser } from "../_components/home/blueprints-teaser";
+import { Closing } from "../_components/home/closing";
+import { Hero } from "../_components/home/hero";
+import { LibraryBrowser } from "../_components/home/library-browser";
+import { Section } from "../_components/home/marks";
+import { Process } from "../_components/home/process";
+import { TokenScroll } from "../_components/home/token-scroll";
 import { DOCS_NAV } from "../_config/docs-navigation";
+import { BASE_KEYWORDS, ogImagePath, pageMetadata, TAGLINE } from "../_config/seo";
+import { SITE } from "../_config/site";
 
 const COMPONENT_COUNT = DOCS_NAV.flatMap((section) => section.items).filter(
   (item) => item.href !== "/components",
 ).length;
 
-const PRINCIPLES = [
-  "Accessible by default",
-  "Token-driven",
-  "Typed variants",
-  "Skill file included",
-] as const;
+export const metadata = pageMetadata({
+  title: `${SITE.name}: ${TAGLINE} for React, Tailwind CSS and Base UI`,
+  absoluteTitle: true,
+  description:
+    "Vane is a free, open-source React design system: accessible components, 600+ Tailwind CSS blueprints, token-based theming and TypeScript. Copy, retheme and ship.",
+  path: "/",
+  keywords: [...BASE_KEYWORDS, "react component library tailwind", "react ui components free", "react blocks"],
+  image: ogImagePath("home", "default"),
+});
 
 function Heading({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children?: React.ReactNode }) {
   return (
-    <div className="flex max-w-2xl flex-col gap-3">
+    <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
       <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">{eyebrow}</p>
       <h2 id={id} className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
         {title}
@@ -33,78 +39,54 @@ function Heading({ id, eyebrow, title, children }: { id: string; eyebrow: string
   );
 }
 
+const LIBRARY_GROUPS = DOCS_NAV.filter((section) => section.title !== "Getting started");
+
 export default function HomePage() {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
+      <Hero componentCount={COMPONENT_COUNT} />
+
       <div className="mx-auto w-full max-w-page flex-1 border-x border-border">
-        <Section className="grid items-center gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1.1fr_1fr]">
-          <div className="flex flex-col items-start gap-6">
-            <ul aria-label="Highlights" className="flex flex-wrap gap-2">
-              {PRINCIPLES.map((item) => (
-                <li key={item}>
-                  <Badge variant="outline">{item}</Badge>
-                </li>
-              ))}
-            </ul>
-            <h1 className="text-5xl leading-[1.02] font-semibold tracking-tighter text-balance md:text-7xl">
-              A design system people and agents can both read.
-            </h1>
-            <p className="max-w-xl text-lg text-pretty text-muted-foreground md:text-xl">
-              Accessible components on Base UI and Tailwind CSS. Every colour, radius and shadow is a
-              token, and the folder structure, the naming and the rules are written down, so an AI
-              agent builds with it the way a maintainer would.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <ButtonLink render={<Link href="/components" />} size="lg">
-                Browse {COMPONENT_COUNT} components
-              </ButtonLink>
-              <ButtonLink render={<Link href="/blueprints" />} variant="outline" size="lg">
-                See {BLUEPRINT_COUNT} blueprints
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="relative mx-auto hidden w-full max-w-xl lg:block">
-            <CornerMarks kinds={["plus", "x", "star", "plus"]} className="m-3" />
-            <HeroDiagram className="w-full" />
-          </div>
+        <Section aria-labelledby="anatomy-heading" className="flex flex-col gap-12 px-4 py-20 md:px-6">
+          <Heading id="anatomy-heading" eyebrow="Tokens" title="Every value has a name">
+            Scroll to take a button apart. Each measurement points at a token: rename it once and the whole library follows.
+          </Heading>
+          <TokenScroll />
+        </Section>
+
+        <Section aria-labelledby="library-heading" className="flex flex-col gap-10 bg-surface px-4 py-20 md:px-6">
+          <LibraryBackdrop />
+          <Heading id="library-heading" eyebrow="Library" title={`${COMPONENT_COUNT} components, all live`}>
+            Every one is a real component with a preview, its variants and a snippet to copy.
+          </Heading>
+          <LibraryBrowser groups={LIBRARY_GROUPS} total={COMPONENT_COUNT} />
+        </Section>
+
+        <Section aria-labelledby="blueprints-heading" className="flex flex-col gap-10 px-4 py-20 md:px-6">
+          <BlueprintsBackdrop />
+          <Heading id="blueprints-heading" eyebrow="Blueprints" title={`${BLUEPRINT_COUNT} ready-made blocks`}>
+            Image croppers, date pickers, steppers, tables, dialogs and more: built with the same tokens, so they match your theme the moment you paste them in.
+          </Heading>
+          <BlueprintsTeaser />
         </Section>
 
         <Section aria-labelledby="agents-heading" className="flex flex-col gap-12 px-4 py-20 md:px-6">
+          <AgentsBackdrop />
           <Heading id="agents-heading" eyebrow="Built for agents" title="Why an AI builds correctly with it">
-            Most generated UI drifts because nothing tells the model where things go or which values
-            are allowed. Here the answers are in the files.
+            Most generated UI drifts because nothing tells the model where things go or which values are allowed. Here the answers are in the files.
           </Heading>
-          <AgentCards />
+          <AgentFigures />
         </Section>
 
-        <Section aria-labelledby="workflow-heading" className="flex flex-col gap-12 bg-surface px-4 py-20 md:px-6">
-          <Heading id="workflow-heading" eyebrow="The loop" title="Four moves, the same every time" />
-          <Workflow />
-        </Section>
-
-        <Section aria-labelledby="components-heading" className="flex flex-col gap-12 px-4 py-20 md:px-6">
-          <Heading id="components-heading" eyebrow="Library" title={`${COMPONENT_COUNT} components, all live`}>
-            Every one is a real component with a preview, its variants and a snippet to copy.
+        <Section aria-labelledby="process-heading" className="flex flex-col gap-12 bg-surface px-4 py-20 md:px-6">
+          <LoopBackdrop />
+          <Heading id="process-heading" eyebrow="The loop" title="Four moves, the same every time">
+            Watch an agent work through the rules. It reads, places, styles and verifies, and lands in the same spot every run.
           </Heading>
-          <ComponentTiles />
+          <Process />
         </Section>
 
-        <Section aria-labelledby="cta-heading" className="relative flex flex-col items-center gap-6 px-4 py-24 text-center md:px-6">
-          <h2 id="cta-heading" className="max-w-2xl text-4xl font-semibold tracking-tighter text-balance md:text-6xl">
-            Start with the button.
-          </h2>
-          <p className="max-w-md text-pretty text-muted-foreground">
-            Light from above, one set of tokens, nothing to second-guess.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <ButtonLink render={<Link href="/components/button" />} size="lg">
-              Open the button docs
-            </ButtonLink>
-            <ButtonLink render={<Link href="/components" />} variant="outline" size="lg">
-              All components
-            </ButtonLink>
-          </div>
-        </Section>
+        <Closing />
       </div>
     </main>
   );

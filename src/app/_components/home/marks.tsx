@@ -72,7 +72,7 @@ export function Section({
   marks?: boolean;
 } & React.ComponentPropsWithoutRef<"section">) {
   return (
-    <section className={cn("relative border-b border-border", className)} {...props}>
+    <section className={cn("relative isolate border-b border-border", className)} {...props}>
       {children}
       {marks ? (
         <>

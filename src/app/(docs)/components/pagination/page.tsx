@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Pagination,
@@ -18,10 +17,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Pagination",
-  description: "Links to move between pages of results.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("pagination");
 
 const SECTIONS = {
   accessibility: { id: "accessibility", title: "Accessibility" },
@@ -32,6 +30,7 @@ const SECTIONS = {
 export default function PaginationDocPage() {
   return (
     <DocsPage
+      slug="pagination"
       title="Pagination"
       description="Links to move between pages of results. Plain markup, so it works in Server Components."
       toc={Object.values(SECTIONS)}
@@ -75,8 +74,6 @@ export default function PaginationDocPage() {
         </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.accessibility}>
         <ul className="flex list-disc flex-col gap-2 pl-5 text-muted-foreground">

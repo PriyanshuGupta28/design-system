@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Button,
@@ -17,10 +16,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Tooltip",
-  description: "A short label on hover or focus.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("tooltip");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -47,6 +45,7 @@ const API = [
 export default function TooltipPage() {
   return (
     <DocsPage
+      slug="tooltip"
       title="Tooltip"
       description="A short label on hover or focus. Built on Base UI Tooltip."
       toc={Object.values(SECTIONS)}
@@ -100,8 +99,6 @@ export default function TooltipPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

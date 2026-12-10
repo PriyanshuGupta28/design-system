@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Field,
@@ -22,10 +21,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 
 import { RadioGroupControlledExample } from "./_examples/radio-group-controlled";
 
-export const metadata: Metadata = {
-  title: "Radio Group",
-  description: "Exactly one choice from a short list.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("radio-group");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -45,6 +43,7 @@ const API = [
 export default function RadioGroupPage() {
   return (
     <DocsPage
+      slug="radio-group"
       title="Radio Group"
       description="Exactly one choice from a short list. Built on Base UI RadioGroup and Radio."
       toc={Object.values(SECTIONS)}
@@ -97,8 +96,6 @@ export default function RadioGroupPage() {
         </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

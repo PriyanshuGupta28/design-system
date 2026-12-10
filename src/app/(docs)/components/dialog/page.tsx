@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Button,
@@ -20,10 +19,9 @@ import { DocsSection } from "../../../_components/docs/docs-section";
 import { DialogControlledExample } from "./_examples/dialog-controlled";
 import { DialogFormExample } from "./_examples/dialog-form";
 
-export const metadata: Metadata = {
-  title: "Dialog",
-  description: "A modal window over the page.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("dialog");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -51,6 +49,7 @@ const API = [
 export default function DialogPage() {
   return (
     <DocsPage
+      slug="dialog"
       title="Dialog"
       description="A modal window over the page. Built on Base UI Dialog."
       toc={Object.values(SECTIONS)}
@@ -83,8 +82,6 @@ export default function DialogPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

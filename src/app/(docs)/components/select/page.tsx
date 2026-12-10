@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Field,
@@ -24,10 +23,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 import { SelectControlledExample } from "./_examples/select-controlled";
 import { SelectMultipleExample } from "./_examples/select-multiple";
 
-export const metadata: Metadata = {
-  title: "Select",
-  description: "Picks one option from a list in a popup.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("select");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -76,6 +74,7 @@ const API: readonly ApiRow[] = [
 export default function SelectPage() {
   return (
     <DocsPage
+      slug="select"
       title="Select"
       description="Picks one option from a list in a popup. Built on Base UI Select."
       toc={Object.values(SECTIONS)}
@@ -130,8 +129,6 @@ export default function SelectPage() {
                 </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

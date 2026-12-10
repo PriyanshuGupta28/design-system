@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Button,
@@ -19,10 +18,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Popover",
-  description: "Rich content anchored to a trigger.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("popover");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -52,6 +50,7 @@ const API = [
 export default function PopoverPage() {
   return (
     <DocsPage
+      slug="popover"
       title="Popover"
       description="Rich content anchored to a trigger. Built on Base UI Popover."
       toc={Object.values(SECTIONS)}
@@ -82,8 +81,6 @@ export default function PopoverPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

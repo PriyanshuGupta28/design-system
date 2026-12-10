@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Autocomplete, AutocompleteInput, Field, FieldLabel } from "@/components";
 
@@ -15,10 +14,9 @@ import { AutocompleteControlledExample } from "./_examples/autocomplete-controll
 import { AutocompleteDemoExample } from "./_examples/autocomplete-demo";
 import { AutocompleteInlineExample } from "./_examples/autocomplete-inline";
 
-export const metadata: Metadata = {
-  title: "Autocomplete",
-  description: "Text input with filtered suggestions.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("autocomplete");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -60,6 +58,7 @@ const API: readonly ApiRow[] = [
 export default function AutocompletePage() {
   return (
     <DocsPage
+      slug="autocomplete"
       title="Autocomplete"
       description="Text input with filtered suggestions. Built on Base UI Autocomplete."
       toc={Object.values(SECTIONS)}
@@ -109,8 +108,6 @@ export default function AutocompletePage() {
                 </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Separator } from "@/components";
 
@@ -10,10 +9,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Separator",
-  description: "Visually divides content.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("separator");
 
 const SECTIONS = {
   vertical: { id: "vertical", title: "Vertical" },
@@ -33,6 +31,7 @@ const API: readonly ApiRow[] = [
 export default function SeparatorPage() {
   return (
     <DocsPage
+      slug="separator"
       title="Separator"
       description="Visually divides content. Built on Base UI Separator."
       toc={Object.values(SECTIONS)}
@@ -61,8 +60,6 @@ export default function SeparatorPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.vertical}

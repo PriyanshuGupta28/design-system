@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components";
 import { MonitorIcon, MoonIcon, SunIcon } from "@/icons";
@@ -13,10 +12,9 @@ import { DocsSection } from "../../../_components/docs/docs-section";
 
 import { ToggleGroupControlledExample } from "./_examples/toggle-group-controlled";
 
-export const metadata: Metadata = {
-  title: "Toggle Group",
-  description: "A set of toggles with single or multiple selection.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("toggle-group");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -38,6 +36,7 @@ const API: readonly ApiRow[] = [
 export default function ToggleGroupPage() {
   return (
     <DocsPage
+      slug="toggle-group"
       title="Toggle Group"
       description="A set of toggles with single or multiple selection. Built on Base UI ToggleGroup."
       toc={Object.values(SECTIONS)}
@@ -61,8 +60,6 @@ export default function ToggleGroupPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

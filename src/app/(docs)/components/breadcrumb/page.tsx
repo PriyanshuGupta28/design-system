@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import {
@@ -19,10 +18,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Breadcrumb",
-  description: "Shows where the user is in a hierarchy.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("breadcrumb");
 
 const SECTIONS = {
   collapsed: { id: "collapsed", title: "Collapsed" },
@@ -34,6 +32,7 @@ const SECTIONS = {
 export default function BreadcrumbPageDoc() {
   return (
     <DocsPage
+      slug="breadcrumb"
       title="Breadcrumb"
       description="Shows where the user is in a hierarchy, with links back up. Plain markup, so it works in Server Components."
       toc={Object.values(SECTIONS)}
@@ -72,8 +71,6 @@ export default function BreadcrumbPageDoc() {
         </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.collapsed} description="Use BreadcrumbEllipsis for hidden middle steps. Pair it with a Menu if people need to reach them.">
         <ComponentPreview className="bg-background">

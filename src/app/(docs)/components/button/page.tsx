@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Button, ButtonLink } from "@/components";
@@ -11,11 +10,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Button",
-  description:
-    "Triggers an action. Six variants, four sizes, loading state.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("button");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -32,6 +29,7 @@ const SECTIONS = {
 export default function ButtonPage() {
   return (
     <DocsPage
+      slug="button"
       title="Button"
       description="Triggers an action. Built on Base UI Button."
       toc={Object.values(SECTIONS)}
@@ -50,8 +48,6 @@ import { Button } from "@/components";
         </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

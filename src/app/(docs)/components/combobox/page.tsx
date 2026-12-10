@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Combobox, ComboboxInput, Field, FieldLabel } from "@/components";
 
@@ -16,10 +15,9 @@ import { ComboboxGroupsExample } from "./_examples/combobox-groups";
 import { ComboboxMultipleExample } from "./_examples/combobox-multiple";
 import { ComboboxSizesExample } from "./_examples/combobox-sizes";
 
-export const metadata: Metadata = {
-  title: "Combobox",
-  description: "Searchable select, single or multiple values.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("combobox");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -66,6 +64,7 @@ const API: readonly ApiRow[] = [
 export default function ComboboxPage() {
   return (
     <DocsPage
+      slug="combobox"
       title="Combobox"
       description="Searchable select, single or multiple values. Built on Base UI Combobox."
       toc={Object.values(SECTIONS)}
@@ -131,8 +130,6 @@ export default function ComboboxPage() {
                 </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

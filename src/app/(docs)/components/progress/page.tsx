@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Progress, ProgressLabel, ProgressValue } from "@/components";
 
@@ -11,10 +10,9 @@ import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 import { ProgressLiveExample } from "./_examples/progress-live";
 
-export const metadata: Metadata = {
-  title: "Progress",
-  description: "Shows how far a task has got.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("progress");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -39,6 +37,7 @@ const API: readonly ApiRow[] = [
 export default function ProgressPage() {
   return (
     <DocsPage
+      slug="progress"
       title="Progress"
       description="Shows how far a task has got, like an upload or an export. Built on Base UI Progress. For a static level, use Meter."
       toc={Object.values(SECTIONS)}
@@ -59,8 +58,6 @@ export default function ProgressPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

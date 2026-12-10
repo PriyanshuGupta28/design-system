@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Field,
@@ -21,10 +20,9 @@ import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 import { FormPreview } from "../../../_components/docs/form-preview";
 
-export const metadata: Metadata = {
-  title: "Fieldset",
-  description: "Groups related fields under a shared legend.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("fieldset");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -44,6 +42,7 @@ const API = [
 export default function FieldsetPage() {
   return (
     <DocsPage
+      slug="fieldset"
       title="Fieldset"
       description="Groups related fields under a shared legend. Built on Base UI Fieldset."
       toc={Object.values(SECTIONS)}
@@ -84,8 +83,6 @@ export default function FieldsetPage() {
         </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

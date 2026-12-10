@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Field,
@@ -19,10 +18,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 import { FieldValidateExample } from "./_examples/field-validate";
 import { FieldValidityExample } from "./_examples/field-validity";
 
-export const metadata: Metadata = {
-  title: "Field",
-  description: "Label, description and error wiring for any control.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("field");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -48,6 +46,7 @@ const API = [
 export default function FieldPage() {
   return (
     <DocsPage
+      slug="field"
       title="Field"
       description="Label, description and error wiring for any control. Built on Base UI Field."
       toc={Object.values(SECTIONS)}
@@ -72,8 +71,6 @@ export default function FieldPage() {
         </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}
         description="FieldItem wraps each option of a checkbox or radio group; FieldValidity is a render function."

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Field,
@@ -24,10 +23,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 
 import { NumberFieldControlledExample } from "./_examples/number-field-controlled";
 
-export const metadata: Metadata = {
-  title: "Number Field",
-  description: "Numeric input with steppers and scrubbing.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("number-field");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -54,6 +52,7 @@ const API = [
 export default function NumberFieldPage() {
   return (
     <DocsPage
+      slug="number-field"
       title="Number Field"
       description="Numeric input with steppers and scrubbing. Built on Base UI NumberField."
       toc={Object.values(SECTIONS)}
@@ -90,8 +89,6 @@ export default function NumberFieldPage() {
         </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

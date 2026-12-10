@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Checkbox,
@@ -18,10 +17,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 
 import { CheckboxControlledExample } from "./_examples/checkbox-controlled";
 
-export const metadata: Metadata = {
-  title: "Checkbox",
-  description: "Binary choice with an indeterminate state.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("checkbox");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -39,6 +37,7 @@ const API = [
 export default function CheckboxPage() {
   return (
     <DocsPage
+      slug="checkbox"
       title="Checkbox"
       description="Binary choice with an indeterminate state. Built on Base UI Checkbox."
       toc={Object.values(SECTIONS)}
@@ -67,8 +66,6 @@ export default function CheckboxPage() {
         </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.states}
         description="Checked, indeterminate (a dash, e.g. for a partly selected list), disabled and invalid."

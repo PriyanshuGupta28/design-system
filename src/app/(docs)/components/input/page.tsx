@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import {
   Field,
@@ -18,10 +17,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 
 import { InputControlledExample } from "./_examples/input-controlled";
 
-export const metadata: Metadata = {
-  title: "Input",
-  description: "Single-line text input in three sizes.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("input");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -40,6 +38,7 @@ const API = [
 export default function InputPage() {
   return (
     <DocsPage
+      slug="input"
       title="Input"
       description="Single-line text input in three sizes. Built on Base UI Input, so it works inside Field automatically."
       toc={Object.values(SECTIONS)}
@@ -64,8 +63,6 @@ export default function InputPage() {
         </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.sizes}
         description="Heights match Button: sm 32px, md 40px (default), lg 48px."

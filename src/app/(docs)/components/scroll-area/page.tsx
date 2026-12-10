@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { ScrollArea, Separator } from "@/components";
 
@@ -10,10 +9,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Scroll Area",
-  description: "A scroll container with custom scrollbars.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("scroll-area");
 
 const SECTIONS = {
   horizontal: { id: "horizontal", title: "Horizontal" },
@@ -43,6 +41,7 @@ const API: readonly ApiRow[] = [
 export default function ScrollAreaPage() {
   return (
     <DocsPage
+      slug="scroll-area"
       title="Scroll Area"
       description="A scroll container with custom scrollbars. Built on Base UI Scroll Area; scrolling stays native."
       toc={Object.values(SECTIONS)}
@@ -79,8 +78,6 @@ export default function ScrollAreaPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.horizontal}>
         <ComponentPreview className="block">

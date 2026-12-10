@@ -1,14 +1,18 @@
-import type { Metadata } from "next";
 import { ComponentCard } from "../../_components/library/component-card";
 import { DocsPage } from "../../_components/docs/docs-page";
 import type { TocItem } from "../../_components/docs/docs.types";
 import { DocsSection } from "../../_components/docs/docs-section";
 import { COMPONENT_SECTIONS } from "../../_config/docs-navigation";
+import { BASE_KEYWORDS, ogImagePath, pageMetadata } from "../../_config/seo";
 
-export const metadata: Metadata = {
-  title: "Components",
-  description: "Every component in the design system.",
-};
+export const metadata = pageMetadata({
+  title: "React Components",
+  description:
+    "Every Vane component: buttons, inputs, selects, dialogs, menus, tabs, tables, sliders, toasts and more. Accessible React components on Base UI and Tailwind CSS, with TypeScript and live examples.",
+  path: "/components",
+  keywords: ["react components", "react ui components list", ...BASE_KEYWORDS],
+  image: ogImagePath("components", "overview"),
+});
 
 const slugify = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 

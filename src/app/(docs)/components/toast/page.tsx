@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { ApiTable, type ApiRow } from "../../../_components/docs/api-table";
 import { CodeBlock } from "../../../_components/docs/code-block";
@@ -11,10 +10,9 @@ import { ToastActionExample } from "./_examples/toast-action";
 import { ToastPromiseExample } from "./_examples/toast-promise";
 import { ToastTypesExample } from "./_examples/toast-types";
 
-export const metadata: Metadata = {
-  title: "Toast",
-  description: "Brief, non-blocking notifications.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("toast");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -43,6 +41,7 @@ const API: readonly ApiRow[] = [
 export default function ToastPage() {
   return (
     <DocsPage
+      slug="toast"
       title="Toast"
       description="Brief, non-blocking notifications. Built on Base UI Toast."
       toc={Object.values(SECTIONS)}
@@ -134,8 +133,6 @@ export default function ToastPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

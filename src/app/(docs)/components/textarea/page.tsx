@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Field, FieldDescription, FieldLabel, Textarea } from "@/components";
 
@@ -10,10 +9,9 @@ import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 import { FormPreview } from "../../../_components/docs/form-preview";
 
-export const metadata: Metadata = {
-  title: "Textarea",
-  description: "A multi-line text field.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("textarea");
 
 const SECTIONS = {
   states: { id: "states", title: "States" },
@@ -25,6 +23,7 @@ const SECTIONS = {
 export default function TextareaPage() {
   return (
     <DocsPage
+      slug="textarea"
       title="Textarea"
       description="A multi-line text field with the same surface as Input."
       toc={Object.values(SECTIONS)}
@@ -47,8 +46,6 @@ export default function TextareaPage() {
                 </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.states} description="Disabled and invalid (set aria-invalid) use the same treatment as Input.">
         <FormPreview>

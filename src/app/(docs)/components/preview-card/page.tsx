@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "@/components";
@@ -11,10 +10,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Preview Card",
-  description: "A link preview shown on hover.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("preview-card");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -38,6 +36,7 @@ const API = [
 export default function PreviewCardPage() {
   return (
     <DocsPage
+      slug="preview-card"
       title="Preview Card"
       description="A link preview shown on hover. Built on Base UI PreviewCard."
       toc={Object.values(SECTIONS)}
@@ -87,8 +86,6 @@ export default function PreviewCardPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Fragment } from "react";
 
 import {
@@ -24,10 +23,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Card",
-  description: "A lit surface that groups related content, with one padding rule.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("card");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -76,6 +74,7 @@ function PlanCard({
 export default function CardPage() {
   return (
     <DocsPage
+      slug="card"
       title="Card"
       description="A surface that groups related content. Built from the same lit construction as Button."
       toc={Object.values(SECTIONS)}
@@ -103,8 +102,6 @@ import {
         </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

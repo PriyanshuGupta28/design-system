@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@/components";
 
@@ -11,10 +10,9 @@ import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 import { TabsControlledExample } from "./_examples/tabs-controlled";
 
-export const metadata: Metadata = {
-  title: "Tabs",
-  description: "Switches between related panels.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("tabs");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -37,6 +35,7 @@ const API: readonly ApiRow[] = [
 export default function TabsPage() {
   return (
     <DocsPage
+      slug="tabs"
       title="Tabs"
       description="Switches between related panels. Built on Base UI Tabs."
       toc={Object.values(SECTIONS)}
@@ -71,8 +70,6 @@ export default function TabsPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Meter, MeterLabel, MeterValue } from "@/components";
 
@@ -10,10 +9,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Meter",
-  description: "Shows a value within a known range.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("meter");
 
 const SECTIONS = {
   anatomy: { id: "anatomy", title: "Anatomy" },
@@ -38,6 +36,7 @@ const API: readonly ApiRow[] = [
 export default function MeterPage() {
   return (
     <DocsPage
+      slug="meter"
       title="Meter"
       description="Shows a value within a known range, like disk usage or battery level. Built on Base UI Meter. For task progress, use Progress."
       toc={Object.values(SECTIONS)}
@@ -58,8 +57,6 @@ export default function MeterPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

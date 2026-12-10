@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { ApiTable } from "../../../_components/docs/api-table";
 import { CodeBlock } from "../../../_components/docs/code-block";
@@ -11,10 +10,9 @@ import { FormPreview } from "../../../_components/docs/form-preview";
 import { FormServerErrorsExample } from "./_examples/form-server-errors";
 import { FormValidationExample } from "./_examples/form-validation";
 
-export const metadata: Metadata = {
-  title: "Form",
-  description: "Native form with Base UI validation and error handling.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("form");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -31,6 +29,7 @@ const API = [
 export default function FormPage() {
   return (
     <DocsPage
+      slug="form"
       title="Form"
       description="Native form with Base UI validation and error handling. Built on Base UI Form."
       toc={Object.values(SECTIONS)}
@@ -96,8 +95,6 @@ export default function FormPage() {
         </FormPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.serverErrors}
         description="Pass errors keyed by Field name; each Field shows its own and clears it when the value changes. Try the username admin."

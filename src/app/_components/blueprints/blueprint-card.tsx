@@ -7,12 +7,16 @@ import { ViewCode } from "./view-code";
 /** One example: the live component on a stage, with "View code" (a modal with the install command) on the right of its header. */
 export function BlueprintCard({ id }: { id: string }) {
   const label = id.split("-").map((part) => part[0]?.toUpperCase() + part.slice(1)).join(" ");
-  const layout = BLUEPRINT_LAYOUT[id] ?? {};
+  const listed = BLUEPRINT_LAYOUT[id] ?? {};
+  // The three blueprints at the top of each category (-01..-03) are our own and have no
+  // upstream entry: they are always centred.
+  const layout = /-0[1-3]$/.test(id) ? { style: 1 as const, ...listed } : listed;
 
   return (
     <figure
+      id={id}
       className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-lg border",
+        "flex min-w-0 scroll-mt-header flex-col overflow-hidden rounded-lg border",
         // Origin's 12-column gallery: three to a row by default, two or one for wide examples.
         layout.span === 3
           ? "col-span-12"

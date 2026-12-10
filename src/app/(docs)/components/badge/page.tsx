@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 
 import { Badge } from "@/components";
 
@@ -10,10 +9,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Badge",
-  description: "A small status or count label.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("badge");
 
 const SECTIONS = {
   variants: { id: "variants", title: "Variants" },
@@ -25,6 +23,7 @@ const SECTIONS = {
 export default function BadgePage() {
   return (
     <DocsPage
+      slug="badge"
       title="Badge"
       description="A small status or count label. Plain markup, so it works in Server Components."
       toc={Object.values(SECTIONS)}
@@ -41,8 +40,6 @@ import { Badge } from "@/components";
         </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.variants}

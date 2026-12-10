@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import {
@@ -28,10 +27,9 @@ import { MenuActionsExample } from "./_examples/menu-actions";
 import { MenuCheckboxItemsExample } from "./_examples/menu-checkbox-items";
 import { MenuRadioItemsExample } from "./_examples/menu-radio-items";
 
-export const metadata: Metadata = {
-  title: "Menu",
-  description: "A list of actions in a dropdown.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("menu");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -131,6 +129,7 @@ const API: readonly ApiRow[] = [
 export default function MenuPage() {
   return (
     <DocsPage
+      slug="menu"
       title="Menu"
       description="A list of actions in a dropdown, opened from a button. Built on Base UI Menu."
       toc={Object.values(SECTIONS)}
@@ -169,8 +168,6 @@ export default function MenuPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection
         section={SECTIONS.anatomy}

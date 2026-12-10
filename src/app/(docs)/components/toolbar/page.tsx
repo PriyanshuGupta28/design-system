@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import {
@@ -24,10 +23,9 @@ import type { TocItem } from "../../../_components/docs/docs.types";
 import { DocsPage } from "../../../_components/docs/docs-page";
 import { DocsSection } from "../../../_components/docs/docs-section";
 
-export const metadata: Metadata = {
-  title: "Toolbar",
-  description: "Groups buttons and controls with arrow-key navigation.",
-};
+import { componentMetadata } from "../../../_config/seo";
+
+export const metadata = componentMetadata("toolbar");
 
 /** One object drives both the headings and the table of contents. */
 const SECTIONS = {
@@ -79,6 +77,7 @@ const API: readonly ApiRow[] = [
 export default function ToolbarPage() {
   return (
     <DocsPage
+      slug="toolbar"
       title="Toolbar"
       description="Groups buttons and controls into a single Tab stop with arrow-key navigation. Built on Base UI Toolbar."
       toc={Object.values(SECTIONS)}
@@ -125,8 +124,6 @@ export default function ToolbarPage() {
                 </ComponentPreview>
       
       </ComponentShowcase>
-
-
 
       <DocsSection section={SECTIONS.anatomy}>
         <CodeBlock
