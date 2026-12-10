@@ -33,7 +33,7 @@ export default function Stepper02() {
               key={title}
               step={step}
             >
-              <StepperTrigger className="items-start rounded pb-8 last:pb-0" disabled>
+              <StepperTrigger className="pointer-events-none items-start rounded pb-8 last:pb-0" tabIndex={-1}>
                 <StepperIndicator />
                 <div className="mt-0.5 space-y-0.5 px-2 text-left">
                   <StepperTitle>{title}</StepperTitle>

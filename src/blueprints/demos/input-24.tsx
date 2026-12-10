@@ -12,7 +12,6 @@ export default function Input24() {
       </label>
       <input
         className="flex h-10 w-full bg-transparent px-3 pb-2 text-foreground text-sm placeholder:text-muted-foreground/70 focus-visible:outline-none"
-        disabled
         id={id}
         placeholder="Your address"
         type="email"

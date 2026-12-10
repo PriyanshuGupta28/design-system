@@ -9,7 +9,7 @@ export default function Radio20() {
         <legend className="font-medium text-foreground text-sm leading-none">
           Would you point a friend our way?
         </legend>
-        <RadioGroup className="flex gap-0 -space-x-px rounded-md shadow-xs">
+        <RadioGroup className="flex flex-row gap-0 -space-x-px rounded-md shadow-xs">
           {["0", "1", "2", "3", "4", "5"].map((value) => (
             <label
               className="relative flex size-9 flex-1 cursor-pointer flex-col items-center justify-center gap-3 border border-input text-center font-medium text-sm outline-none transition-[color,box-shadow] first:rounded-s-md last:rounded-e-md has-data-checked:z-10 has-data-disabled:cursor-not-allowed has-data-checked:border-primary/50 has-focus-visible:border-ring has-data-disabled:opacity-50 has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"

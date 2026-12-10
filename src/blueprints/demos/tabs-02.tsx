@@ -13,10 +13,12 @@ export default function Tabs02() {
         {INBOXES.map((box) => (
           <TabsTab key={box.value} value={box.value}>
             {box.label}
-            <Badge variant={box.tone}>
-              {box.count}
-              <span className="sr-only"> items</span>
-            </Badge>
+            {box.count > 0 && (
+              <Badge variant={box.tone}>
+                {box.count}
+                <span className="sr-only"> items</span>
+              </Badge>
+            )}
           </TabsTab>
         ))}
         <TabsIndicator />

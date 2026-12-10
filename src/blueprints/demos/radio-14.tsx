@@ -14,7 +14,7 @@ export default function Radio14() {
   ];
 
   return (
-    <RadioGroup className="grid-cols-2" defaultValue="1">
+    <RadioGroup className="grid grid-cols-2" defaultValue="1">
       {items.map((item) => (
         <div
           className="relative flex flex-col gap-4 rounded-md border border-input p-4 shadow-xs outline-none has-data-checked:border-primary/50"

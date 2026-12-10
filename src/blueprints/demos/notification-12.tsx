@@ -13,7 +13,7 @@ export default function Notification12() {
             size={16}
           />
           <div className="flex grow items-center justify-between gap-12">
-            <p className="text-sm">Edits are waiting to be saved.</p>
+            <p className="text-sm">Your edits were saved.</p>
             <Button size="sm">Take back</Button>
           </div>
         </div>

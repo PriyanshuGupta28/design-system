@@ -15,7 +15,7 @@ export default function Tooltip05() {
             Night
           </Button>
         </TooltipTrigger>
-        <TooltipContent className="dark px-2 py-1 text-xs">
+        <TooltipContent data-theme="light" className="border border-border/40 px-2 py-1 text-xs">
           This hint stays dark in any theme
         </TooltipContent>
       </Tooltip>

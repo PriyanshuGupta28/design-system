@@ -27,7 +27,8 @@ export default function Dropdown14() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="max-w-64">
-        <DropdownMenuLabel className="flex items-start gap-3">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="flex items-start gap-3">
           <img
             alt="Maren portrait"
             className="shrink-0 rounded-full"
@@ -44,6 +45,7 @@ export default function Dropdown14() {
             </span>
           </div>
         </DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>

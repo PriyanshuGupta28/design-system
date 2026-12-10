@@ -24,7 +24,7 @@ export default function Slider22() {
       <div className="flex items-center gap-4">
         <Input
           aria-label="Type the lower value"
-          className="h-8 w-12 px-2 py-1"
+          className="h-8 w-14 px-2 py-1"
           inputMode="decimal"
           onBlur={() => validateAndUpdateValue(inputValues[0], 0)}
           onChange={(e) => handleInputChange(e, 0)}
@@ -46,7 +46,7 @@ export default function Slider22() {
         />
         <Input
           aria-label="Type the upper value"
-          className="h-8 w-12 px-2 py-1"
+          className="h-8 w-14 px-2 py-1"
           inputMode="decimal"
           onBlur={() => validateAndUpdateValue(inputValues[1], 1)}
           onChange={(e) => handleInputChange(e, 1)}

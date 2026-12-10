@@ -10,8 +10,8 @@ import {
   AlertDialogTitle as DsAlertDialogTitle,
   AlertDialogTrigger as DsAlertDialogTrigger,
 } from "@/components";
-import { cn, composeClassName } from "@/lib/utils";
-import { buttonVariants } from "@/blueprints/ui/button";
+import { cn } from "@/lib/utils";
+import { Button } from "@/blueprints/ui/button";
 import { splitAsChild } from "@/blueprints/lib/as-child";
 
 export function AlertDialog({
@@ -58,9 +58,9 @@ export function AlertDialogDescription(props: ComponentProps<typeof DsAlertDialo
 
 /** Confirms. Both Action and Cancel close the dialog; Action is the primary button. */
 export function AlertDialogAction({ className, ...props }: ComponentProps<typeof AlertDialogClose>) {
-  return <AlertDialogClose className={composeClassName(buttonVariants(), className)} {...props} />;
+  return <AlertDialogClose render={<Button className={className as string | undefined} />} {...props} />;
 }
 
 export function AlertDialogCancel({ className, ...props }: ComponentProps<typeof AlertDialogClose>) {
-  return <AlertDialogClose className={composeClassName(buttonVariants({ variant: "outline" }), className)} {...props} />;
+  return <AlertDialogClose render={<Button variant="outline" className={className as string | undefined} />} {...props} />;
 }

@@ -16,7 +16,7 @@ export default function Radio17() {
       <legend className="font-medium text-foreground text-sm leading-none">
         Data region
       </legend>
-      <RadioGroup className="flex flex-wrap gap-2" defaultValue="1">
+      <RadioGroup className="flex flex-row flex-wrap gap-2" defaultValue="1">
         {items.map((item) => (
           <div
             className="relative flex flex-col items-start gap-4 rounded-md border border-input p-3 shadow-xs outline-none has-data-checked:border-primary/50"

@@ -34,8 +34,8 @@ export default function Avatar24() {
         />
       </div>
       <Button
-        className="flex items-center justify-center rounded-full bg-transparent px-3 text-muted-foreground text-xs shadow-none hover:bg-transparent hover:text-foreground"
-        variant="secondary"
+        className="flex items-center justify-center rounded-full px-3 text-muted-foreground text-xs hover:bg-transparent hover:text-foreground"
+        variant="ghost"
       >
         +3
       </Button>

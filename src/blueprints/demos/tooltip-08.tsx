@@ -16,7 +16,7 @@ export default function Tooltip08() {
             Globe
           </Button>
         </TooltipTrigger>
-        <TooltipContent className="dark py-3">
+        <TooltipContent data-theme="light" className="border border-border/40 py-3">
           <div className="flex gap-3">
             <GlobeIcon
               aria-hidden="true"
@@ -27,7 +27,7 @@ export default function Tooltip08() {
               <p className="font-medium text-[13px]">
                 Headline with a symbol
               </p>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-background/70 text-xs">
                 Hints can carry a symbol, a title and a short note, and
                 they sit wherever you place them.
               </p>

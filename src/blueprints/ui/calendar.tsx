@@ -16,11 +16,11 @@ function Calendar({
   const defaultClassNames = {
     button_next: cn(
       buttonVariants({ variant: "ghost" }),
-      "size-9 p-0 text-muted-foreground/80 hover:text-foreground",
+      "size-9 items-center justify-center p-0 text-muted-foreground/80 hover:text-foreground",
     ),
     button_previous: cn(
       buttonVariants({ variant: "ghost" }),
-      "size-9 p-0 text-muted-foreground/80 hover:text-foreground",
+      "size-9 items-center justify-center p-0 text-muted-foreground/80 hover:text-foreground",
     ),
     caption_label: "text-sm font-medium",
     day: "group size-9 px-0 py-px text-sm",

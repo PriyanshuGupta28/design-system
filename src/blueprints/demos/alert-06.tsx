@@ -6,7 +6,7 @@ export default function Alert06() {
       <p className="text-sm">
         <CircleAlert
           aria-hidden="true"
-          className="me-3 -mt-0.5 inline-flex text-red-500"
+          className="me-3 -mt-0.5 inline-flex text-danger"
           size={16}
         />
         That did not go through.

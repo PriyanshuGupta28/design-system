@@ -117,7 +117,7 @@ export default function Popover06() {
         >
           <BellIcon aria-hidden="true" size={16} />
           {unreadCount > 0 && (
-            <Badge className="absolute -top-2 left-full min-w-5 -translate-x-1/2 px-1">
+            <Badge className="absolute -top-5 left-full ml-3 min-w-5 -translate-x-1/2 px-1">
               {unreadCount > 99 ? "99+" : unreadCount}
             </Badge>
           )}

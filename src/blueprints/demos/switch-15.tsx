@@ -18,10 +18,10 @@ export default function Switch15() {
           id={id}
           onCheckedChange={setChecked}
         />
-        <span className="pointer-events-none relative ms-0.5 flex min-w-8 items-center justify-center text-center peer-data-checked:text-muted-foreground/70">
+        <span className="pointer-events-none relative ms-0.5 flex min-w-8 items-center justify-center text-center peer-data-checked:text-muted-foreground/70 peer-data-unchecked:text-ink">
           <MoonIcon aria-hidden="true" size={16} />
         </span>
-        <span className="pointer-events-none relative me-0.5 flex min-w-8 items-center justify-center text-center peer-data-unchecked:text-muted-foreground/70">
+        <span className="pointer-events-none relative me-0.5 flex min-w-8 items-center justify-center text-center peer-data-unchecked:text-muted-foreground/70 peer-data-checked:text-ink-foreground">
           <SunIcon aria-hidden="true" size={16} />
         </span>
       </div>

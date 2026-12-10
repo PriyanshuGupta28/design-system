@@ -5,7 +5,7 @@ import { RadioGroup, RadioGroupItem } from "@/blueprints/ui/radio-group";
 export default function Radio15() {
   const id = useId();
   return (
-    <RadioGroup className="grid-cols-3" defaultValue="1">
+    <RadioGroup className="grid grid-cols-3" defaultValue="1">
       {/* Credit card */}
       <div className="relative flex cursor-pointer flex-col items-center gap-3 rounded-md border border-input px-2 py-3 text-center shadow-xs outline-none transition-[color,box-shadow] has-data-checked:border-primary/50 has-focus-visible:border-ring has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50">
         <RadioGroupItem className="sr-only" id={`${id}-1`} value="1" />

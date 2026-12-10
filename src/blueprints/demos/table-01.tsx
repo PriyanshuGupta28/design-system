@@ -9,13 +9,12 @@ const SHIPMENTS = [
 
 export default function Table01() {
   return (
-    <div className="w-full max-w-xl overflow-x-auto">
+    <div className="w-full max-w-xl overflow-x-auto [&_td]:px-2 [&_th]:px-2">
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead className="h-9">Order</TableHead>
             <TableHead className="h-9">Item</TableHead>
-            <TableHead className="h-9">Destination</TableHead>
             <TableHead className="h-9 text-right">Progress</TableHead>
           </TableRow>
         </TableHeader>
@@ -24,7 +23,6 @@ export default function Table01() {
             <TableRow key={row.id}>
               <TableCell className="py-2 font-medium tabular-nums">{row.id}</TableCell>
               <TableCell className="py-2">{row.item}</TableCell>
-              <TableCell className="py-2 text-muted-foreground">{row.city}</TableCell>
               <TableCell className="py-2 text-right">
                 <Badge variant={row.tone}>{row.state}</Badge>
               </TableCell>

@@ -15,7 +15,7 @@ export default function Radio21() {
       <legend className="font-medium text-foreground text-sm leading-none">
         Select an appearance
       </legend>
-      <RadioGroup className="flex gap-3" defaultValue="1">
+      <RadioGroup className="flex flex-row gap-3" defaultValue="1">
         {items.map((item) => (
           <label key={`${id}-${item.value}`}>
             <RadioGroupItem

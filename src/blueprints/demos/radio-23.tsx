@@ -15,7 +15,7 @@ export default function Radio23() {
         Score your visit
       </legend>
       <RadioGroup
-        className="inline-flex gap-0"
+        className="inline-flex flex-row gap-0"
         onValueChange={setCurrentRating}
       >
         {["1", "2", "3", "4", "5"].map((value) => (

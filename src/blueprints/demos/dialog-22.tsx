@@ -119,7 +119,7 @@ export default function Dialog22() {
               <div className="*:not-first:mt-2">
                 <Label htmlFor={`${id}-website`}>Homepage</Label>
                 <div className="flex rounded-md shadow-xs">
-                  <span className="-z-10 inline-flex items-center rounded-s-md border border-input bg-background px-3 text-muted-foreground text-sm">
+                  <span className="inline-flex items-center rounded-s-md border border-input bg-background px-3 text-muted-foreground text-sm">
                     https://
                   </span>
                   <Input

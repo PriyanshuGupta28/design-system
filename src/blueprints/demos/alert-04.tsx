@@ -6,7 +6,7 @@ export default function Alert04() {
       <p className="text-sm">
         <TriangleAlert
           aria-hidden="true"
-          className="me-3 -mt-0.5 inline-flex text-amber-500"
+          className="me-3 -mt-0.5 inline-flex text-warning"
           size={16}
         />
         A few details are still blank.

@@ -2,7 +2,7 @@ import { CircleAlert } from "lucide-react";
 
 export default function Alert07() {
   return (
-    <div className="rounded-md border border-red-500/50 px-4 py-3 text-red-600">
+    <div className="rounded-md border border-danger/50 px-4 py-3 text-danger">
       <p className="text-sm">
         <CircleAlert
           aria-hidden="true"

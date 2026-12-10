@@ -8,7 +8,7 @@ export default function Input17() {
     <div className="*:not-first:mt-2">
       <Label htmlFor={id}>Field with attached prefix</Label>
       <div className="flex rounded-md shadow-xs">
-        <span className="-z-10 inline-flex items-center rounded-s-md border border-input bg-background px-3 text-muted-foreground text-sm">
+        <span className="inline-flex items-center rounded-s-md border border-input bg-background px-3 text-muted-foreground text-sm">
           https://
         </span>
         <Input

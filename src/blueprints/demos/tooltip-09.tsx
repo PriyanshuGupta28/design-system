@@ -28,7 +28,7 @@ export default function Tooltip09() {
               <p className="font-medium text-[13px]">
                 Headline with a preview
               </p>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-background/70 text-xs">
                 Hints can show a picture, a title and a short note, and
                 they sit wherever you place them.
               </p>

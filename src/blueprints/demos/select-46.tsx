@@ -98,7 +98,7 @@ export default function Select46() {
         <PopoverTrigger asChild>
           <Button
             aria-expanded={open}
-            className="w-full justify-between border-input bg-background px-3 font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]"
+            className="w-full justify-between border-input bg-background font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]"
             id={id}
             role="combobox"
             variant="outline"

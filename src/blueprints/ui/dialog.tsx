@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import { useRef, type ComponentProps } from "react";
 
 import {
   Dialog as DsDialog,
@@ -54,13 +54,27 @@ export function DialogClose({
 export function DialogContent({
   children,
   onOpenAutoFocus: _onOpenAutoFocus,
+  initialFocus,
   ...props
 }: ComponentProps<typeof DsDialogContent> & {
   /** Radix hook for the initial focus; accepted for compatibility, not used. */
   onOpenAutoFocus?: (event: Event) => void;
 }) {
+  const popupRef = useRef<HTMLDivElement>(null);
+  // Long dialogs keep their actions at the end of the scroll area; focusing
+  // the first tabbable would scroll the panel to the bottom on open. Focus the
+  // panel itself when the first tabbable starts below the visible area.
+  const defaultInitialFocus = () => {
+    const popup = popupRef.current;
+    if (!popup) return true;
+    const first = popup.querySelector<HTMLElement>(
+      "input, textarea, select, button, [href], [tabindex]:not([tabindex='-1'])",
+    );
+    if (first && first.getBoundingClientRect().bottom > popup.getBoundingClientRect().bottom) return popup;
+    return true;
+  };
   return (
-    <DsDialogContent {...props}>
+    <DsDialogContent ref={popupRef} initialFocus={initialFocus ?? defaultInitialFocus} {...props}>
       {children}
       <DsDialogClose
         aria-label="Close"

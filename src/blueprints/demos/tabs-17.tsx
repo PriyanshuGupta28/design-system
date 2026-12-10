@@ -9,9 +9,9 @@ import {
 export default function Tabs17() {
   return (
     <Tabs defaultValue="tab-1">
-      <TabsList className="mx-auto flex w-full max-w-xs bg-transparent">
+      <TabsList className="mx-auto flex h-auto w-full max-w-xs bg-transparent">
         <TabsTrigger
-          className="group flex-1 flex-col p-3 text-xs data-active:bg-muted data-active:shadow-none"
+          className="group h-auto flex-1 flex-col gap-1 py-3 text-xs data-active:bg-muted data-active:shadow-none"
           value="tab-1"
         >
           <Badge className="mb-1.5 min-w-5 px-1 transition-opacity group-not-data-active:opacity-50">
@@ -20,7 +20,7 @@ export default function Tabs17() {
           Summary
         </TabsTrigger>
         <TabsTrigger
-          className="group flex-1 flex-col p-3 text-xs data-active:bg-muted data-active:shadow-none"
+          className="group h-auto flex-1 flex-col gap-1 py-3 text-xs data-active:bg-muted data-active:shadow-none"
           value="tab-2"
         >
           <Badge className="mb-1.5 min-w-5 px-1 transition-opacity group-not-data-active:opacity-50">
@@ -29,7 +29,7 @@ export default function Tabs17() {
           Workspaces
         </TabsTrigger>
         <TabsTrigger
-          className="group flex-1 flex-col p-3 text-xs data-active:bg-muted data-active:shadow-none"
+          className="group h-auto flex-1 flex-col gap-1 py-3 text-xs data-active:bg-muted data-active:shadow-none"
           value="tab-3"
         >
           <Badge className="mb-1.5 min-w-5 px-1 transition-opacity group-not-data-active:opacity-50">

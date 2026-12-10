@@ -7,7 +7,7 @@ export default function Slider08() {
       <Label>Slider, small handle</Label>
       <Slider
         aria-label="Slider, small handle"
-        className="**:data-[slot=slider-thumb]:shadow-none [&>:last-child>span]:h-6 [&>:last-child>span]:w-2.5 [&>:last-child>span]:border-[3px] [&>:last-child>span]:border-background [&>:last-child>span]:bg-primary [&>:last-child>span]:ring-offset-0"
+        className="**:data-[slot=slider-thumb]:h-6 **:data-[slot=slider-thumb]:w-2.5 **:data-[slot=slider-thumb]:border-[3px] **:data-[slot=slider-thumb]:shadow-none **:data-[slot=slider-thumb]:after:hidden"
         defaultValue={[25]}
       />
     </div>

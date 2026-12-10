@@ -1,4 +1,4 @@
-import { CircleCheckIcon, XIcon } from "lucide-react";
+import { CircleXIcon, XIcon } from "lucide-react";
 import { Button } from "@/blueprints/ui/button";
 
 export default function Notification05() {
@@ -7,7 +7,7 @@ export default function Notification05() {
     <div className="z-50 max-w-[400px] rounded-md border bg-background px-4 py-3 shadow-lg">
       <div className="flex gap-2">
         <p className="grow text-sm">
-          <CircleCheckIcon
+          <CircleXIcon
             aria-hidden="true"
             className="me-3 -mt-0.5 inline-flex text-red-500"
             size={16}

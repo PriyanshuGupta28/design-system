@@ -13,19 +13,20 @@ export default function Button65() {
   };
 
   return (
-    <Button
-      aria-label="Alerts"
-      className="relative"
-      onClick={handleClick}
-      size="icon"
-      variant="outline"
-    >
-      <BellIcon aria-hidden="true" size={16} />
+    <span className="relative inline-flex">
+      <Button
+        aria-label="Alerts"
+        onClick={handleClick}
+        size="icon"
+        variant="outline"
+      >
+        <BellIcon aria-hidden="true" size={16} />
+      </Button>
       {count > 0 && (
-        <Badge className="absolute -top-2 left-full min-w-5 -translate-x-1/2 px-1">
+        <Badge className="pointer-events-none absolute -top-2 left-full min-w-5 -translate-x-1/2 px-1">
           {count > 99 ? "99+" : count}
         </Badge>
       )}
-    </Button>
+    </span>
   );
 }

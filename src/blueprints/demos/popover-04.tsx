@@ -19,7 +19,7 @@ export default function Popover04() {
             <ListFilterIcon aria-hidden="true" size={16} />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-36 p-3">
+        <PopoverContent className="w-56 p-3">
           <div className="space-y-3">
             <div className="font-medium text-muted-foreground text-xs">
               Refine
@@ -58,10 +58,10 @@ export default function Popover04() {
                 tabIndex={-1}
               />
               <div className="flex justify-between gap-2">
-                <Button className="h-7 px-2" size="sm" variant="outline">
+                <Button size="sm" variant="outline">
                   Reset
                 </Button>
-                <Button className="h-7 px-2" size="sm">
+                <Button size="sm">
                   Show results
                 </Button>
               </div>

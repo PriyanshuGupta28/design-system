@@ -33,10 +33,10 @@ export default function Pagination13({
   return (
     <div className="flex items-center justify-between gap-8">
       {/* Results per page */}
-      <div className="flex items-center gap-3">
-        <Label htmlFor={id}>Items per page</Label>
+      <div className="flex shrink-0 items-center gap-3">
+        <Label className="whitespace-nowrap" htmlFor={id}>Items per page</Label>
         <Select defaultValue="25">
-          <SelectTrigger className="w-fit whitespace-nowrap" id={id}>
+          <SelectTrigger className="w-fit shrink-0 whitespace-nowrap" id={id}>
             <SelectValue placeholder="Choose a page size" />
           </SelectTrigger>
           <SelectContent className="[&_*[role=option]>span]:start-auto [&_*[role=option]>span]:end-2 [&_*[role=option]]:ps-2 [&_*[role=option]]:pe-8">

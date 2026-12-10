@@ -18,7 +18,7 @@ export default function Calendar26() {
     <div>
       <div className="rounded-md border">
         <div className="flex max-sm:flex-col">
-          <div className="relative py-4 max-sm:order-1 max-sm:border-t sm:w-32">
+          <div className="relative py-4 max-sm:order-1 max-sm:border-t sm:w-40">
             <div className="h-full sm:border-e">
               <div className="flex flex-col px-2">
                 <Button

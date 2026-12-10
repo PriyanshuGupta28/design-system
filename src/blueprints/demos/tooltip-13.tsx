@@ -1,4 +1,3 @@
-import { Button } from "@/blueprints/ui/button";
 import {
   HoverCard,
   HoverCardContent,
@@ -9,20 +8,18 @@ export default function Tooltip13() {
   return (
     <HoverCard>
       <HoverCardTrigger asChild>
-        <Button
+        <a
           aria-label="Your account"
-          asChild
-          className="size-auto overflow-hidden rounded-full bg-transparent p-0 hover:bg-transparent"
+          className="inline-flex shrink-0 overflow-hidden rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+          href="#"
         >
-          <a href="#">
-            <img
-              alt="Portrait"
-              height={40}
-              src="/media/avatar-40-04.svg"
-              width={40}
-            />
-          </a>
-        </Button>
+          <img
+            alt="Portrait"
+            height={40}
+            src="/media/avatar-40-04.svg"
+            width={40}
+          />
+        </a>
       </HoverCardTrigger>
       <HoverCardContent className="w-[340px]">
         <div className="flex items-start gap-3">

@@ -58,7 +58,7 @@ export default function Dialog23() {
       <DialogTrigger asChild>
         <Button variant="outline">Welcome tour</Button>
       </DialogTrigger>
-      <DialogContent className="gap-0 p-0 [&>button:last-child]:text-white">
+      <DialogContent className="gap-0 p-0 [&>button:last-child]:bg-black/50 [&>button:last-child]:text-white [&>button:last-child]:hover:bg-black/70 [&>button:last-child]:hover:text-white">
         <div className="p-2">
           <img
             alt="Welcome tour illustration"

@@ -1,22 +1,22 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { useTheme } from "@/hooks";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme();
+  const { preference } = useTheme();
 
   return (
     <Sonner
       className="toaster group"
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-border": "var(--border)",
-          "--normal-text": "var(--popover-foreground)",
+          "--normal-bg": "var(--color-popover)",
+          "--normal-border": "var(--color-border)",
+          "--normal-text": "var(--color-popover-foreground)",
         } as React.CSSProperties
       }
-      theme={theme as ToasterProps["theme"]}
+      theme={preference ?? "system"}
       toastOptions={{
         classNames: {
           description: "text-muted-foreground!",

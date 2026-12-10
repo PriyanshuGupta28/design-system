@@ -24,7 +24,7 @@ export default function Calendar31() {
         <Popover>
           <PopoverTrigger asChild>
             <Button
-              className="group w-full justify-between border-input bg-background px-3 font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]"
+              className="group w-full justify-between border-input bg-background px-0 font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]"
               id={id}
               variant={"outline"}
             >

@@ -2,7 +2,7 @@ import { ArrowRightIcon, TriangleAlert } from "lucide-react";
 
 export default function Alert13() {
   return (
-    <div className="rounded-md border border-amber-500/50 px-4 py-3 text-amber-600">
+    <div className="rounded-md border border-warning/50 px-4 py-3 text-amber-700 dark:text-warning">
       <div className="flex gap-3">
         <TriangleAlert
           aria-hidden="true"

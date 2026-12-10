@@ -7,7 +7,7 @@ import {
   MenuCheckboxItem,
   MenuContent,
   MenuGroup,
-  MenuGroupLabel,
+  menuGroupLabelVariants,
   MenuItem,
   MenuRadioGroup,
   MenuRadioItem,
@@ -54,11 +54,13 @@ export function DropdownMenuGroup(props: ComponentProps<typeof MenuGroup>) {
   return <MenuGroup {...props} />;
 }
 
+/** Radix allows a label outside any group; Base UI's GroupLabel does not, so render the label as a plain element. */
 export function DropdownMenuLabel({
   inset: _inset,
+  className,
   ...props
-}: ComponentProps<typeof MenuGroupLabel> & { inset?: boolean }) {
-  return <MenuGroupLabel {...props} />;
+}: ComponentProps<"div"> & { inset?: boolean }) {
+  return <div className={cn(menuGroupLabelVariants(), className)} {...props} />;
 }
 
 export function DropdownMenuItem({

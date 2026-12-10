@@ -551,7 +551,7 @@ function Filter({
           className="peer ps-9"
           id={`${id}-input`}
           onChange={(e) => column.setFilterValue(e.target.value)}
-          placeholder={`Look up ${columnHeader.toLowerCase()}`}
+          placeholder="Look up..."
           type="text"
           value={(columnFilterValue ?? "") as string}
         />

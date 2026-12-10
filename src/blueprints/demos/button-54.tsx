@@ -7,7 +7,7 @@ export default function Button54() {
       <StarIcon aria-hidden="true" className="-ms-1 opacity-60" size={16} />
       <span className="flex items-baseline gap-2">
         Favourite
-        <span className="text-primary-foreground/60 text-xs">729</span>
+        <span className="text-xs opacity-60">729</span>
       </span>
     </Button>
   );

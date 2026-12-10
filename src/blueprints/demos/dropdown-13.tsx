@@ -19,12 +19,14 @@ export default function Dropdown13() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="max-w-64">
-        <DropdownMenuLabel className="flex flex-col">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="flex flex-col">
           <span>Logged in as</span>
           <span className="font-normal text-foreground text-xs">
             maren.holt@northwind.test
           </span>
         </DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>Choice A</DropdownMenuItem>

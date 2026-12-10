@@ -6,7 +6,7 @@ export default function Alert12() {
       <div className="flex gap-3">
         <TriangleAlert
           aria-hidden="true"
-          className="hrink-0 mt-0.5 text-amber-500"
+          className="mt-0.5 shrink-0 text-warning"
           size={16}
         />
         <div className="flex grow justify-between gap-3">

@@ -7,7 +7,7 @@ import { CheckIcon } from "@/icons";
 export default function Button01() {
   const [saved, setSaved] = useState(false);
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-well">
+    <div className="flex flex-wrap items-center justify-center gap-3 rounded-lg border border-border bg-surface p-3 shadow-well">
       <Button
         aria-pressed={saved}
         leadingIcon={saved ? <CheckIcon aria-hidden="true" /> : undefined}

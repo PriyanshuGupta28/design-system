@@ -100,7 +100,7 @@ export default function Other28() {
                     >
                       <span className="flex items-baseline gap-2">
                         Basket
-                        <span className="text-primary-foreground/60 text-xs">
+                        <span className="text-xs opacity-60">
                           2
                         </span>
                       </span>
@@ -153,7 +153,7 @@ export default function Other28() {
             <a href="#">
               <span className="flex items-baseline gap-2">
                 Basket
-                <span className="text-primary-foreground/60 text-xs">2</span>
+                <span className="text-xs opacity-60">2</span>
               </span>
             </a>
           </Button>

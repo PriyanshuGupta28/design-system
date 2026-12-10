@@ -7,7 +7,7 @@ const tiles = [
   { label: "Dark theme", value: "dark" },
   { label: "Compact rows", value: "compact" },
   { label: "Keyboard hints", value: "hints" },
-  { badge: "Soon", disabled: true, label: "Offline mode", value: "offline" },
+  { badge: "Soon", disabled: true, label: "Offline", value: "offline" },
 ];
 
 export default function Checkbox03() {
@@ -26,7 +26,7 @@ export default function Checkbox03() {
       >
         {tiles.map((tile) => (
           <label
-            className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm shadow-well has-data-checked:border-foreground/40 has-data-disabled:opacity-60"
+            className="flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-2.5 text-sm shadow-well has-data-checked:border-foreground/40 has-data-disabled:opacity-60"
             key={tile.value}
           >
             <Checkbox disabled={tile.disabled} value={tile.value} />

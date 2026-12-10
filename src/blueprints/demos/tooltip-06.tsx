@@ -15,7 +15,7 @@ export default function Tooltip06() {
             Pointer
           </Button>
         </TooltipTrigger>
-        <TooltipContent className="dark px-2 py-1 text-xs" showArrow={true}>
+        <TooltipContent data-theme="light" className="border border-border/40 px-2 py-1 text-xs" showArrow={true}>
           This hint points at its trigger
         </TooltipContent>
       </Tooltip>

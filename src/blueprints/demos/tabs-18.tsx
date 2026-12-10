@@ -16,12 +16,12 @@ import {
 export default function Tabs18() {
   return (
     <Tabs className="items-center" defaultValue="tab-1">
-      <TabsList>
+      <TabsList className="h-auto gap-0.5 rounded-lg border-0 bg-muted p-0.5">
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger asChild>
               <span>
-                <TabsTrigger className="py-3" value="tab-1">
+                <TabsTrigger className="py-3 rounded-md data-active:bg-background data-active:shadow-xs" value="tab-1">
                   <HouseIcon aria-hidden="true" size={16} />
                 </TabsTrigger>
               </span>
@@ -35,7 +35,7 @@ export default function Tabs18() {
           <Tooltip>
             <TooltipTrigger asChild>
               <span>
-                <TabsTrigger className="group py-3" value="tab-2">
+                <TabsTrigger className="group py-3 rounded-md data-active:bg-background data-active:shadow-xs" value="tab-2">
                   <span className="relative">
                     <PanelsTopLeftIcon aria-hidden="true" size={16} />
                     <Badge className="absolute -top-2.5 left-full min-w-4 -translate-x-1.5 border-background px-0.5 text-[10px]/[.875rem] transition-opacity group-not-data-active:opacity-50">
@@ -54,7 +54,7 @@ export default function Tabs18() {
           <Tooltip>
             <TooltipTrigger asChild>
               <span>
-                <TabsTrigger className="py-3" value="tab-3">
+                <TabsTrigger className="py-3 rounded-md data-active:bg-background data-active:shadow-xs" value="tab-3">
                   <BoxIcon aria-hidden="true" size={16} />
                 </TabsTrigger>
               </span>

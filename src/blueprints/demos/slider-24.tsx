@@ -24,6 +24,7 @@ export default function Slider24() {
       <div className="flex items-center gap-4">
         <Slider
           aria-label="Budget slider"
+          className="grow"
           max={max_price}
           min={min_price}
           onValueChange={setValue}

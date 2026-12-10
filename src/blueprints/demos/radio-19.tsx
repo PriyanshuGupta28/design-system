@@ -17,7 +17,7 @@ export default function Radio19() {
       <legend className="font-medium text-foreground text-sm leading-none">
         How was your visit?
       </legend>
-      <RadioGroup className="flex gap-1.5" defaultValue="3">
+      <RadioGroup className="flex flex-row gap-1.5" defaultValue="3">
         {items.map((item) => (
           <label
             className="relative flex size-9 cursor-pointer flex-col items-center justify-center rounded-full border border-input text-center text-xl shadow-xs outline-none transition-[color,box-shadow] has-data-disabled:cursor-not-allowed has-data-checked:border-primary/50 has-focus-visible:border-ring has-data-disabled:opacity-50 has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"

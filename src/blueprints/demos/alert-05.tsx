@@ -2,7 +2,7 @@ import { TriangleAlert } from "lucide-react";
 
 export default function Alert05() {
   return (
-    <div className="rounded-md border border-amber-500/50 px-4 py-3 text-amber-600">
+    <div className="rounded-md border border-warning/50 px-4 py-3 text-amber-700 dark:text-warning">
       <p className="text-sm">
         <TriangleAlert
           aria-hidden="true"

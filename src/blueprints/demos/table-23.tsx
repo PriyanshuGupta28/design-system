@@ -6,6 +6,7 @@ import {
   columnFilteringFeature,
   columnSizingFeature,
   columnVisibilityFeature,
+  createFacetedRowModel,
   createFacetedUniqueValues,
   createFilteredRowModel,
   createPaginatedRowModel,
@@ -111,6 +112,7 @@ const features = tableFeatures({
   columnFacetingFeature,
   columnSizingFeature,
   columnVisibilityFeature,
+  facetedRowModel: createFacetedRowModel(),
   facetedUniqueValues: createFacetedUniqueValues(),
   filteredRowModel: createFilteredRowModel(),
   rowPaginationFeature,
@@ -300,14 +302,14 @@ export default function Table23() {
     const values = Array.from(statusColumn.getFacetedUniqueValues().keys());
 
     return values.sort();
-  }, [table.getColumn]);
+  }, [table, data]);
 
   // Get counts for each status
   const statusCounts = useMemo(() => {
     const statusColumn = table.getColumn("status");
     if (!statusColumn) return new Map();
     return statusColumn.getFacetedUniqueValues();
-  }, [table]);
+  }, [table, data]);
 
   const selectedStatuses = useMemo(() => {
     const filterValue = table.getColumn("status")?.getFilterValue() as string[];

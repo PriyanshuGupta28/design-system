@@ -8,6 +8,7 @@ import { Button } from "@/blueprints/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
@@ -27,7 +28,9 @@ export default function Dropdown16() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="pb-2">
-        <DropdownMenuLabel>Looking for answers?</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Looking for answers?</DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuItem
           asChild
           className="cursor-pointer py-1 focus:bg-transparent focus:underline"

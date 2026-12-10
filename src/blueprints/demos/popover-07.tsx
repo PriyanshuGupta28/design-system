@@ -19,7 +19,7 @@ export default function Popover07() {
               This panel borrows the look of a tooltip. It has to stay a popover because it holds a button you can press.
             </p>
           </div>
-          <Button className="h-7 px-2" size="sm">
+          <Button size="sm">
             Learn more
           </Button>
         </div>

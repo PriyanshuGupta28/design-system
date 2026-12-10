@@ -12,14 +12,14 @@ export default function Tabs20() {
       defaultValue="tab-1"
       orientation="vertical"
     >
-      <TabsList className="flex-col">
-        <TabsTrigger className="w-full" value="tab-1">
+      <TabsList className="flex-col h-auto gap-0.5 rounded-lg border-0 bg-muted p-0.5">
+        <TabsTrigger className="w-full rounded-md data-active:bg-background data-active:shadow-xs" value="tab-1">
           Summary
         </TabsTrigger>
-        <TabsTrigger className="w-full" value="tab-2">
+        <TabsTrigger className="w-full rounded-md data-active:bg-background data-active:shadow-xs" value="tab-2">
           Workspaces
         </TabsTrigger>
-        <TabsTrigger className="w-full" value="tab-3">
+        <TabsTrigger className="w-full rounded-md data-active:bg-background data-active:shadow-xs" value="tab-3">
           Bundles
         </TabsTrigger>
       </TabsList>

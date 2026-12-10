@@ -235,7 +235,7 @@ export function EventDialog({
 
   return (
     <Dialog onOpenChange={(open) => !open && onClose()} open={isOpen}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{event?.id ? "Edit Event" : "Create Event"}</DialogTitle>
           <DialogDescription className="sr-only">
@@ -269,14 +269,14 @@ export function EventDialog({
             />
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex items-end gap-4">
             <div className="flex-1 *:not-first:mt-1.5">
               <Label htmlFor="start-date">Start Date</Label>
               <Popover onOpenChange={setStartDateOpen} open={startDateOpen}>
                 <PopoverTrigger asChild>
                   <Button
                     className={cn(
-                      "group w-full justify-between border-input bg-background px-3 font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]",
+                      "group w-full justify-between border-input bg-background px-0 font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]",
                       !startDate && "text-muted-foreground",
                     )}
                     id="start-date"
@@ -319,13 +319,16 @@ export function EventDialog({
             </div>
 
             {!allDay && (
-              <div className="min-w-28 *:not-first:mt-1.5">
+              <div className="w-32 shrink-0 *:not-first:mt-1.5">
                 <Label htmlFor="start-time">Start Time</Label>
                 <Select onValueChange={setStartTime} value={startTime}>
-                  <SelectTrigger id="start-time">
+                  <SelectTrigger className="h-10 min-h-10 shrink-0" id="start-time">
                     <SelectValue placeholder="Select time" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent
+                    alignItemWithTrigger={false}
+                    className="max-h-60 overflow-hidden [&_[data-slot=select-list]]:max-h-60"
+                  >
                     {timeOptions.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
                         {option.label}
@@ -337,14 +340,14 @@ export function EventDialog({
             )}
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex items-end gap-4">
             <div className="flex-1 *:not-first:mt-1.5">
               <Label htmlFor="end-date">End Date</Label>
               <Popover onOpenChange={setEndDateOpen} open={endDateOpen}>
                 <PopoverTrigger asChild>
                   <Button
                     className={cn(
-                      "group w-full justify-between border-input bg-background px-3 font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]",
+                      "group w-full justify-between border-input bg-background px-0 font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]",
                       !endDate && "text-muted-foreground",
                     )}
                     id="end-date"
@@ -384,13 +387,16 @@ export function EventDialog({
             </div>
 
             {!allDay && (
-              <div className="min-w-28 *:not-first:mt-1.5">
+              <div className="w-32 shrink-0 *:not-first:mt-1.5">
                 <Label htmlFor="end-time">End Time</Label>
                 <Select onValueChange={setEndTime} value={endTime}>
-                  <SelectTrigger id="end-time">
+                  <SelectTrigger className="h-10 min-h-10 shrink-0" id="end-time">
                     <SelectValue placeholder="Select time" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent
+                    alignItemWithTrigger={false}
+                    className="max-h-60 overflow-hidden [&_[data-slot=select-list]]:max-h-60"
+                  >
                     {timeOptions.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
                         {option.label}
@@ -424,7 +430,7 @@ export function EventDialog({
               Etiquette
             </legend>
             <RadioGroup
-              className="flex gap-1.5"
+              className="flex flex-row gap-1.5"
               defaultValue={colorOptions[0]?.value}
               onValueChange={(value: EventColor) => setColor(value)}
               value={color}

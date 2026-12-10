@@ -2,7 +2,7 @@ import { CircleCheckIcon } from "lucide-react";
 
 export default function Alert09() {
   return (
-    <div className="rounded-md border border-emerald-500/50 px-4 py-3 text-emerald-600">
+    <div className="rounded-md border border-success/50 px-4 py-3 text-success">
       <p className="text-sm">
         <CircleCheckIcon
           aria-hidden="true"

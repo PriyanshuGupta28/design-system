@@ -6,7 +6,7 @@ export default function Radio10() {
       <legend className="font-medium text-foreground text-sm leading-none">
         Pick a shade
       </legend>
-      <RadioGroup className="flex gap-1.5" defaultValue="blue">
+      <RadioGroup className="flex flex-row gap-1.5" defaultValue="blue">
         <RadioGroupItem
           aria-label="Ocean"
           className="size-6 border-blue-500 bg-blue-500 shadow-none data-checked:border-blue-500 data-checked:bg-blue-500"

@@ -10,6 +10,7 @@ import { Button } from "@/blueprints/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
@@ -29,7 +30,9 @@ export default function Dropdown17() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="pb-2">
-        <DropdownMenuLabel>Insert</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Insert</DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuItem>
           <div
             aria-hidden="true"

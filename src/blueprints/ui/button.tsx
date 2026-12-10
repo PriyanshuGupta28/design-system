@@ -32,11 +32,25 @@ export function buttonVariants({
   return cn(dsButtonVariants({ variant: VARIANT[variant], size: SIZE[size] }), className);
 }
 
+/**
+ * Lit buttons (default, destructive, secondary) keep a 1px side gutter that
+ * shows the rim of light, so a blueprint's `px-2` on the frame would widen it
+ * and smear the rim. Padding classes are dropped for those variants; the face
+ * already pads by `size`.
+ */
+const LIT = new Set<BlueprintVariant>(["default", "destructive", "secondary"]);
+const PADDING = /^(p|px|py|ps|pe|pl|pr)-/;
+
+function withoutPadding(className?: string) {
+  return className?.split(/\s+/).filter((name) => !PADDING.test(name)).join(" ");
+}
+
 export function Button({
   variant = "default",
   size = "default",
   asChild,
   children,
+  className,
   ...props
 }: Omit<ComponentProps<"button">, "color"> & {
   variant?: BlueprintVariant;
@@ -50,6 +64,7 @@ export function Button({
       size={SIZE[size]}
       render={render}
       nativeButton={render ? !nonNative : undefined}
+      className={LIT.has(variant) && size !== "icon" ? withoutPadding(className) : className}
       {...(props as object)}
     >
       {content}

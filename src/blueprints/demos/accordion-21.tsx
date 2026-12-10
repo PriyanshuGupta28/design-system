@@ -59,7 +59,7 @@ export default function Accordion21() {
                 />
               </AccordionPrimitive.Trigger>
             </AccordionPrimitive.Header>
-            <AccordionContent className="ps-7 pb-2 text-muted-foreground">
+            <AccordionContent className="ps-8 pb-2 text-muted-foreground">
               {item.content}
             </AccordionContent>
           </AccordionItem>

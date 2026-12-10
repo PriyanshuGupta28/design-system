@@ -31,8 +31,8 @@ export default function Dropdown08() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuLabel>Content</DropdownMenuLabel>
         <DropdownMenuGroup>
+          <DropdownMenuLabel>Content</DropdownMenuLabel>
           <DropdownMenuItem>
             <CopyPlusIcon aria-hidden="true" className="opacity-60" size={16} />
             Duplicate
@@ -43,8 +43,8 @@ export default function Dropdown08() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Organise</DropdownMenuLabel>
         <DropdownMenuGroup>
+          <DropdownMenuLabel>Organise</DropdownMenuLabel>
           <DropdownMenuItem>
             <Layers2Icon aria-hidden="true" className="opacity-60" size={16} />
             Bundle

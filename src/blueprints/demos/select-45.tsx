@@ -15,7 +15,7 @@ export default function Select45() {
       <Label htmlFor={id}>Choices with portraits</Label>
       <Select defaultValue="1">
         <SelectTrigger
-          className="h-auto ps-2 text-left [&>span]:flex [&>span]:items-center [&>span]:gap-2 [&>span_img]:shrink-0"
+          className="h-auto py-2 ps-2 text-left [&>span]:flex [&>span]:items-center [&>span]:gap-2 [&>span_img]:shrink-0"
           id={id}
         >
           <SelectValue placeholder="Pick a teammate" />

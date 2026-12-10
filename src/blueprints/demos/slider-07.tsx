@@ -7,7 +7,7 @@ export default function Slider07() {
       <Label>Slider, filled handle</Label>
       <Slider
         aria-label="Slider, filled handle"
-        className="[&>:first-child>span]:opacity-70 [&>:last-child>span]:bg-primary"
+        className="**:data-[slot=slider-indicator]:opacity-70"
         defaultValue={[25]}
       />
     </div>

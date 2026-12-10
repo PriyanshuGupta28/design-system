@@ -11,7 +11,7 @@ export default function Button39() {
       >
         <ChevronUpIcon aria-hidden="true" size={16} />
       </Button>
-      <span className="flex items-center bg-primary px-1 font-medium text-primary-foreground text-sm">
+      <span className="flex items-center border-y border-border bg-surface px-2 font-medium text-foreground text-sm">
         235
       </span>
       <Button

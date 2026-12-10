@@ -17,7 +17,7 @@ export default function Input19() {
           placeholder="0.00"
           type="text"
         />
-        <span className="-z-10 inline-flex items-center rounded-e-md border border-input bg-background px-3 text-muted-foreground text-sm">
+        <span className="inline-flex items-center rounded-e-md border border-input bg-background px-3 text-muted-foreground text-sm">
           USD
         </span>
       </div>

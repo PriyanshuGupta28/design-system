@@ -20,7 +20,7 @@ export default function DatePicker() {
     <Popover>
       <PopoverTrigger asChild>
         <Button
-          className="group w-full justify-between border-input bg-background px-3 font-normal text-sm outline-none outline-offset-0 focus-visible:outline-[3px]"
+          className="group justify-between border-input bg-background px-3 font-normal text-sm outline-none outline-offset-0 focus-visible:outline-[3px]"
           size="sm"
           variant="outline"
         >

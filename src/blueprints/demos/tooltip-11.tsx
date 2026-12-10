@@ -18,19 +18,19 @@ export default function Tooltip11() {
         <TooltipContent className="py-3">
           <ul className="grid gap-3 text-xs">
             <li className="grid gap-0.5">
-              <span className="text-muted-foreground">State</span>
+              <span className="text-background/70">State</span>
               <span className="font-medium">Finished</span>
             </li>
             <li className="grid gap-0.5">
-              <span className="text-muted-foreground">Test Reach</span>
+              <span className="text-background/70">Test Reach</span>
               <span className="font-medium">91.8%</span>
             </li>
             <li className="grid gap-0.5">
-              <span className="text-muted-foreground">Last Release</span>
+              <span className="text-background/70">Last Release</span>
               <span className="font-medium">Today at 09:15</span>
             </li>
             <li className="grid gap-0.5">
-              <span className="text-muted-foreground">Speed Rating</span>
+              <span className="text-background/70">Speed Rating</span>
               <span className="font-medium">95/100</span>
             </li>
           </ul>

@@ -25,7 +25,7 @@ const rangeOptions = [
 
 export default function Select01() {
   return (
-    <div className="flex flex-wrap items-end gap-3">
+    <div className="flex flex-wrap items-end justify-center gap-3">
       <Field name="sort" className="w-40">
         <FieldLabel className="text-xs text-muted-foreground">Order</FieldLabel>
         <Select items={sortOptions} defaultValue="newest">

@@ -166,7 +166,7 @@ export default function Table20() {
       columns,
       data,
       features,
-      getRowCanExpand: (row) => Boolean(row.original.note),
+      getRowCanExpand: () => true,
     },
     (state) => ({
       expanded: state.expanded,
@@ -225,7 +225,10 @@ export default function Table20() {
                         >
                           <InfoIcon className="opacity-60" size={16} />
                         </span>
-                        <p className="text-sm">{row.original.note}</p>
+                        <p className="text-sm">
+                          {row.original.note ??
+                            `${row.original.name} is ${row.original.status.toLowerCase()} and based in ${row.original.location}.`}
+                        </p>
                       </div>
                     </TableCell>
                   </TableRow>

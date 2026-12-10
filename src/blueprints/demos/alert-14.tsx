@@ -6,7 +6,7 @@ export default function Alert14() {
       <div className="flex gap-3">
         <CircleAlertIcon
           aria-hidden="true"
-          className="mt-0.5 shrink-0 text-red-500 opacity-60"
+          className="mt-0.5 shrink-0 text-danger opacity-60"
           size={16}
         />
         <div className="grow space-y-1">
