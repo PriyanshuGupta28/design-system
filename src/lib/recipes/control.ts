@@ -8,7 +8,7 @@ export const controlSurface = [
   "placeholder:text-muted-foreground",
   "transition-colors duration-fast ease-standard",
   "focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring",
-  "data-invalid:border-danger",
+  "data-invalid:border-danger aria-invalid:border-danger",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
 ].join(" ");
 
