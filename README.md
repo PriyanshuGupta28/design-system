@@ -45,3 +45,23 @@ All rules (naming, folder anatomy, token workflow, checklists) live in
 [`.claude/skills/design-system/`](.claude/skills/design-system/SKILL.md).
 Claude Code loads this skill automatically. Other AI tools are pointed to it from `AGENTS.md`.
 Give that folder to any AI or new teammate working on this repo.
+
+## Deploying to Cloudflare (OpenNext)
+
+The site runs on Cloudflare Workers through [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare).
+Config lives in `wrangler.jsonc` (Worker name, compatibility flags, static assets) and
+`open-next.config.ts` (caching).
+
+```bash
+npm run preview   # build with OpenNext and serve it in the local Workers runtime (workerd)
+npm run deploy    # build and deploy to Cloudflare (run `npx wrangler login` once first)
+npm run upload    # build and upload a new version without promoting it
+```
+
+- Set `NEXT_PUBLIC_SITE_URL` (and the optional verification tokens) **at build time**,
+  e.g. in `.env.production` or your CI/Workers Builds environment. They are inlined into
+  the bundle, so Worker runtime variables alone are not enough.
+- Every page, OG image and `/r/*.json` registry item is prerendered, so the read-only
+  static-assets incremental cache is used (no R2/KV). If you add ISR or `revalidateTag`,
+  switch to the R2 incremental cache in `open-next.config.ts`.
+- `npm run dev` stays plain `next dev`; use `npm run preview` to test the Workers build.

@@ -7,7 +7,15 @@ export function generateStaticParams() {
 
 export async function GET(_request: Request, { params }: RouteContext<"/r/[name]">) {
   const { name } = await params;
-  const item = name.endsWith(".json") ? registryItem(name.slice(0, -".json".length)) : null;
+  // Known names are prerendered, so this only runs for unknown ones. On Cloudflare
+  // Workers (OpenNext) the source tree is not on disk, so a filesystem read throws:
+  // answer 404 rather than 500.
+  let item = null;
+  try {
+    item = name.endsWith(".json") ? registryItem(name.slice(0, -".json".length)) : null;
+  } catch {
+    item = null;
+  }
   if (!item) return Response.json({ error: "Not found" }, { status: 404 });
   return Response.json(item);
 }

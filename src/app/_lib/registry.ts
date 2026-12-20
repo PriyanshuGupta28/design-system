@@ -64,9 +64,11 @@ function toFile(rel: string): RegistryFile {
   return { path: rel, type: "registry:file", target: `~/${rel}`, content };
 }
 
-const PACKAGE_JSON = JSON.parse(readFileSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ ROOT, "package.json"), "utf8")) as {
-  dependencies: Record<string, string>;
-};
+// Read lazily, not at module load: on a host without the source tree (Cloudflare
+// Workers via OpenNext) importing this module must not throw.
+let packageJson: { dependencies: Record<string, string> } | null = null;
+const dependencies = () =>
+  (packageJson ??= JSON.parse(readFileSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ ROOT, "package.json"), "utf8"))).dependencies;
 const IGNORED = new Set(["react", "react-dom", "next"]);
 
 /** npm packages the given files import (with the version range from package.json). */
@@ -78,7 +80,8 @@ function packagesOf(files: RegistryFile[]): string[] {
       const spec = match[1];
       if (spec.startsWith("@/") || spec.startsWith("node:")) continue;
       const name = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0];
-      if (!IGNORED.has(name) && name in PACKAGE_JSON.dependencies) found.add(`${name}@${PACKAGE_JSON.dependencies[name]}`);
+      const deps = dependencies();
+      if (!IGNORED.has(name) && name in deps) found.add(`${name}@${deps[name]}`);
     }
   }
   return [...found].sort();

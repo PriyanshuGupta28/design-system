@@ -141,6 +141,7 @@ The `npx` command on every component page is real. `app/r/[name]/route.ts` serve
 - `/r/foundation.json`: `lib`, `icons`, `styles` (minus the Origin-only CSS) and the theme hook, with the npm packages they import.
 - `/r/{slug}.json`: the files of `components/primitives/{slug}` (or `composites/`), plus a dependency on `foundation`. Files keep their `src/…` path through `target`, so the `@/` imports resolve in a project with `@/* -> src/*`.
 - Every item is prerendered at build time. New component folders appear automatically; a new top-level folder that components import must be added to `FOUNDATION_DIRS`.
+- `registry.ts` reads the source tree with `node:fs`, so it must only run at build time. The site deploys to Cloudflare Workers through OpenNext (see README), where the source tree is not on disk: keep every file read lazy (never at module load), keep the `try/catch` in the route that turns a failed read for an unknown name into a 404, and do not add a runtime code path that needs the filesystem.
 - The URL uses `NEXT_PUBLIC_SITE_URL` (default `http://localhost:3000`) for `registryDependencies`, and the browser's origin for the displayed command. Set it in production.
 - Verified once with `npx shadcn@latest add {site}/r/button.json` in an empty project: it wrote the files and installed `@base-ui/react` and `tailwind-merge`.
 
