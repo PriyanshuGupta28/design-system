@@ -19,6 +19,20 @@ const eslintConfig = defineConfig([
     "src/blueprints/ui/{badge,calendar,calendar-rac,checkbox-tree,command,cropper,datefield-rac,multiselect,resizable,select-native,stepper,timeline,tree,sonner,toast,toaster,progress}.tsx",
   ]),
   {
+    // Library components follow the theme, so they only use colour roles. Tailwind's
+    // palette is for apps and for the ported blueprints.
+    files: ["src/components/**/*.{ts,tsx}", "src/lib/recipes/**/*.ts"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...["Literal[value", "TemplateElement[value.raw"].map((node) => ({
+          selector: `${node}=/(^|[\\s:])(bg|text|border|ring|fill|stroke|from|via|to|outline|divide|shadow|decoration|caret)-[a-z]+-(50|[1-9]00|950)(?![\\w-])/]`,
+          message: "Use a colour role (bg-primary, text-muted-foreground), not a Tailwind shade.",
+        })),
+      ],
+    },
+  },
+  {
     rules: {
       // `_name` marks a prop that is accepted but deliberately not used.
       "@typescript-eslint/no-unused-vars": [

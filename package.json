@@ -21,6 +21,7 @@
     "@headless-tree/core": "^1.8.1",
     "@headless-tree/react": "^1.8.1",
     "@internationalized/date": "^3.12.4",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@origin-space/image-cropper": "^0.1.9",
     "@remixicon/react": "^4.9.0",
     "@tanstack/react-table": "^9.3.1",
@@ -42,7 +43,8 @@
     "react-resizable-panels": "^3.0.6",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
-    "use-mask-input": "^3.14.4"
+    "use-mask-input": "^3.14.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.21.2",

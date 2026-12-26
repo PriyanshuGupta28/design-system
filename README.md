@@ -46,6 +46,28 @@ All rules (naming, folder anatomy, token workflow, checklists) live in
 Claude Code loads this skill automatically. Other AI tools are pointed to it from `AGENTS.md`.
 Give that folder to any AI or new teammate working on this repo.
 
+## For agents that build with Vane
+
+The site serves an MCP server and a skill, so a coding agent can look up components,
+blueprints and tokens instead of guessing. Replace the address with the deployed site's.
+
+```bash
+# MCP server: search, component docs, blueprint code, tokens, guides
+claude mcp add --transport http vane http://localhost:3000/mcp
+
+# Skill for Claude Code (.claude/skills/vane)
+npx shadcn@latest add http://localhost:3000/r/skill.json
+
+# Skill for Codex, Cursor and VS Code (.agents/skills/vane)
+npx shadcn@latest add http://localhost:3000/r/skill-agents.json
+```
+
+Setup for other agents is on the site at `/docs/mcp` and `/docs/skill`.
+
+Any MCP client that supports Streamable HTTP works, with no sign-in. The skill's source is
+[`skills/vane/`](skills/vane/SKILL.md). How it is built:
+[agents.md](.claude/skills/design-system/references/agents.md).
+
 ## Deploying to Cloudflare (OpenNext)
 
 The site runs on Cloudflare Workers through [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare).
