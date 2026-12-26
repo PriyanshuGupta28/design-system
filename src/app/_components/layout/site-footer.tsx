@@ -1,8 +1,12 @@
 import Link from "next/link";
 
+import { cn } from "@/lib/utils";
+
 import { Mark } from "../home/marks";
-import { SITE } from "../../_config/site";
+import { DEVSLOKA_PRODUCTS, MAKER, SITE } from "../../_config/site";
+import { HeaderTile } from "./header-tile";
 import { Logo } from "./logo";
+import { SiteLink } from "./site-link";
 import { Wordmark } from "./wordmark";
 
 const COLUMNS = [
@@ -22,19 +26,29 @@ const COLUMNS = [
       { label: "Home", href: "/" },
       { label: "All components", href: "/components" },
       { label: "Blueprints", href: "/blueprints" },
+      { label: "Colours", href: "/docs/colors" },
+      { label: "Typography", href: "/docs/typography" },
+      { label: "MCP server", href: "/docs/mcp" },
+      { label: "Agent skill", href: "/docs/skill" },
     ],
   },
   {
     title: "Built with",
     links: [
-      { label: "Base UI", href: "https://base-ui.com", external: true },
-      { label: "Tailwind CSS", href: "https://tailwindcss.com", external: true },
-      { label: "Next.js", href: "https://nextjs.org", external: true },
+      { label: "Base UI", href: "https://base-ui.com" },
+      { label: "Tailwind CSS", href: "https://tailwindcss.com" },
+      { label: "Next.js", href: "https://nextjs.org" },
     ],
   },
 ] as const;
 
-type FooterLink = { label: string; href: string; external?: boolean };
+/**
+ * Footer links have no arrows and nothing slides. The word under the pointer
+ * turns into a solid block, the same material as the header's logo tile. The
+ * padding is pulled back out with a margin so the words stay on the column edge.
+ */
+const linkBlock =
+  "-mx-1.5 rounded-sm px-1.5 py-0.5 text-muted-foreground hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** Fixed on purpose: reading the clock would make the footer dynamic. */
 const YEAR = 2026;
@@ -45,6 +59,33 @@ export function SiteFooter() {
       <div className="relative mx-auto w-full max-w-page border-x border-border">
         <Mark kind="plus" className="absolute top-0 left-0 z-10 -translate-x-1/2 -translate-y-1/2 bg-background" />
         <Mark kind="plus" className="absolute top-0 right-0 z-10 translate-x-1/2 -translate-y-1/2 bg-background" />
+
+        {/* Our other products. A whole cell turns solid under the pointer, like the links below. */}
+        <section aria-labelledby="devsloka-heading" className="border-b">
+          <h2 id="devsloka-heading" className="px-4 pt-10 pb-6 text-2xl font-semibold tracking-tight md:px-6">
+            More from Devsloka, also free
+          </h2>
+          <ul className="grid divide-y border-t md:grid-cols-3 md:divide-x md:divide-y-0">
+            {DEVSLOKA_PRODUCTS.map((product) => (
+              <li key={product.href}>
+                <SiteLink
+                  href={product.href}
+                  className="group/product flex h-full items-center gap-4 px-4 py-6 hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary-foreground md:px-6 md:py-8"
+                >
+                  <HeaderTile
+                    href={product.href}
+                    className="size-14 group-hover/product:bg-primary-foreground group-hover/product:text-primary group-focus-visible/product:bg-primary-foreground group-focus-visible/product:text-primary"
+                  />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-lg font-semibold tracking-tight">{product.title}</span>
+                    <span className="text-sm text-muted-foreground group-hover/product:text-primary-foreground group-focus-visible/product:text-primary-foreground">{product.description}</span>
+                    <span className="mt-1 font-mono text-xs">{new URL(product.href).host}</span>
+                  </span>
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="grid gap-12 px-4 pt-16 pb-6 md:px-6 lg:grid-cols-[1.3fr_repeat(3,1fr)]">
           <div className="flex max-w-sm flex-col gap-5">
@@ -61,31 +102,14 @@ export function SiteFooter() {
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title} className="flex flex-col gap-4">
               <h2 className="font-mono text-xs tracking-wide text-muted-foreground uppercase">{column.title}</h2>
-              <ul className="flex flex-col gap-2.5">
-                {(column.links as readonly FooterLink[]).map((link) => {
-                  const className =
-                    "group/link inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors duration-fast hover:text-foreground focus-visible:text-foreground";
-                  const arrow = (
-                    <span aria-hidden="true" className="-translate-x-1 opacity-0 transition duration-normal ease-standard group-hover/link:translate-x-0 group-hover/link:opacity-100 motion-reduce:transition-none">
-                      {link.external ? "↗" : "→"}
-                    </span>
-                  );
-                  return (
-                    <li key={link.href}>
-                      {link.external ? (
-                        <a href={link.href} target="_blank" rel="noreferrer" className={className}>
-                          {link.label}
-                          {arrow}
-                        </a>
-                      ) : (
-                        <Link href={link.href} className={className}>
-                          {link.label}
-                          {arrow}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
+              <ul className="flex flex-col gap-1.5">
+                {column.links.map((link) => (
+                  <li key={link.href} className="flex">
+                    <SiteLink href={link.href} className={cn(linkBlock, "text-sm")}>
+                      {link.label}
+                    </SiteLink>
+                  </li>
+                ))}
               </ul>
             </nav>
           ))}
@@ -99,8 +123,14 @@ export function SiteFooter() {
           <p className="font-mono text-xs text-muted-foreground">
             © {YEAR} {SITE.name}. Light from above. Tokens all the way down.
           </p>
-          <a href="#main-content" className="font-mono text-xs text-muted-foreground transition-colors duration-fast hover:text-foreground">
-            Back to top ↑
+          <p className="font-mono text-xs text-muted-foreground">
+            Made by{" "}
+            <SiteLink href={MAKER.href} className={cn(linkBlock, "mx-0 text-foreground")}>
+              {MAKER.title}
+            </SiteLink>
+          </p>
+          <a href="#main-content" className={cn(linkBlock, "font-mono text-xs")}>
+            Back to top
           </a>
           <Mark kind="plus" className="absolute top-0 left-0 z-10 -translate-x-1/2 -translate-y-1/2 bg-background" />
           <Mark kind="plus" className="absolute top-0 right-0 z-10 translate-x-1/2 -translate-y-1/2 bg-background" />

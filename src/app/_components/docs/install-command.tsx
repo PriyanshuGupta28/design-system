@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components";
 
-import { SITE_URL } from "../../_config/site";
 import { CopyButton } from "./copy-button";
+import { useSiteOrigin } from "./use-site-origin";
 
 const MANAGERS = [
   { id: "npm", run: "npx shadcn@latest add" },
@@ -20,14 +18,7 @@ const MANAGERS = [
  * address the page is actually served from.
  */
 export function InstallCommand({ slug }: { slug: string }) {
-  const [origin, setOrigin] = useState(SITE_URL);
-
-  useEffect(() => {
-    // The real origin is only known in the browser.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setOrigin(window.location.origin);
-  }, []);
-
+  const origin = useSiteOrigin();
   const url = `${origin}/r/${slug}.json`;
 
   return (

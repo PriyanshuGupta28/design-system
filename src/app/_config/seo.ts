@@ -28,7 +28,7 @@ export function absoluteUrl(path = "/") {
 }
 
 /** `/og/...` path of the share image for a page. Static PNGs, built once. */
-export function ogImagePath(type: "home" | "components" | "blueprints", slug: string) {
+export function ogImagePath(type: "home" | "components" | "blueprints" | "docs", slug: string) {
   return `/og/${type}/${slug}`;
 }
 

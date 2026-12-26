@@ -23,13 +23,17 @@ const MUTED = "#8a8a93";
 const HAIRLINE = "#2a2a30";
 const FRAME = 36;
 
-type Kind = "home" | "components" | "blueprints";
+type Kind = "home" | "components" | "blueprints" | "docs";
 
 export function generateStaticParams() {
   return [
     { type: "home", slug: "default" },
     { type: "components", slug: "overview" },
     ...allComponents().map((item) => ({ type: "components", slug: item.slug })),
+    { type: "docs", slug: "colors" },
+    { type: "docs", slug: "typography" },
+    { type: "docs", slug: "mcp" },
+    { type: "docs", slug: "skill" },
     { type: "blueprints", slug: "overview" },
     ...BLUEPRINT_CATEGORIES.map((item) => ({ type: "blueprints", slug: item.slug })),
   ];
@@ -69,6 +73,38 @@ function cardFor(type: string, slug: string): Card | null {
       title: `React ${seo.title} component`,
       subtitle: seo.summary,
       label: slug,
+    };
+  }
+  if (kind === "docs" && slug === "colors") {
+    return {
+      eyebrow: "FOUNDATIONS",
+      title: "Every Tailwind CSS color",
+      subtitle: "Click a shade to copy its class, hex or OKLCH. Ready to use in Vane.",
+      label: "colors",
+    };
+  }
+  if (kind === "docs" && slug === "typography") {
+    return {
+      eyebrow: "FOUNDATIONS",
+      title: "Tailwind CSS typography",
+      subtitle: "Sizes, weights, spacing and ready-made text styles, all click to copy.",
+      label: "typography",
+    };
+  }
+  if (kind === "docs" && slug === "mcp") {
+    return {
+      eyebrow: "FOR CODING AGENTS",
+      title: "Vane MCP server",
+      subtitle: "Your agent looks up components, blueprints and tokens instead of guessing.",
+      label: "mcp",
+    };
+  }
+  if (kind === "docs" && slug === "skill") {
+    return {
+      eyebrow: "FOR CODING AGENTS",
+      title: "Vane agent skill",
+      subtitle: "The workflow and rules for building with Vane, in your project.",
+      label: "SKILL.md",
     };
   }
   if (kind === "blueprints" && slug === "overview") {

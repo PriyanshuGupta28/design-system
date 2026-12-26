@@ -23,20 +23,20 @@ function TokenRow({ name, value }: { name: string; value: string }) {
 /**
  * The hero's drawing board: real components on the left, the blueprint that
  * keeps redrawing itself in the middle, and the tokens behind it on the right.
- * Change the accent, tone or radius (hero swatches or the header's palette
- * button) and the specimen and the readout follow at once.
+ * Change the accent, tone or radius (the hero's two controls or the header's
+ * palette button) and the specimen and the readout follow at once.
  */
 export function HeroStage() {
   const { customization } = useThemeCustomization();
   const { accent, tone, radius } = customization;
 
   return (
-    <div className="relative mx-auto w-full max-w-6xl rounded-2xl border bg-background/70 backdrop-blur-sm">
+    <div className="relative mx-auto w-full max-w-6xl rounded-xl border bg-background/70 backdrop-blur-sm">
       <CornerMarks kinds={["plus", "plus", "star", "plus"]} />
-      <SheetGrid className="rounded-2xl" />
+      <SheetGrid className="rounded-xl" />
       <div className="relative grid items-stretch gap-6 p-4 md:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]">
         {/* Live specimen */}
-        <section aria-label="Live components" className="flex flex-col gap-4 rounded-xl border bg-surface p-4 shadow-well">
+        <section aria-label="Live components" className="flex flex-col justify-between gap-4 rounded-lg border bg-background p-4 shadow-well">
           <header className="flex items-center justify-between font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
             <span>Live</span>
             <span className="inline-flex items-center gap-1.5">
@@ -67,7 +67,7 @@ export function HeroStage() {
         </div>
 
         {/* Tokens behind it */}
-        <section aria-label="Tokens" className="flex flex-col gap-3 rounded-xl border bg-surface p-4 shadow-well">
+        <section aria-label="Tokens" className="flex flex-col gap-3 rounded-lg border bg-background p-4 shadow-well">
           <header className="flex items-center justify-between font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
             <span>Tokens</span>
             <span>:root</span>
@@ -80,7 +80,7 @@ export function HeroStage() {
             <TokenRow name="--ds-shadow-popup" value="lit" />
           </ul>
           <p className="mt-auto text-xs text-pretty text-muted-foreground">
-            Change one token and every component below follows. Try the swatches above, or open the palette in the header.
+            Change the corners or the colour above and these values move with them.
           </p>
         </section>
 

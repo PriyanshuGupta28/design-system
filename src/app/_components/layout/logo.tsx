@@ -14,12 +14,19 @@ export function Logo({ className }: { className?: string }) {
         className,
       )}
     >
-      <svg viewBox="0 0 24 24" fill="currentColor" className="size-[70%]">
-        <rect x="3" y="3" width="11" height="7" rx="2.2" />
-        <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(90 12 12)" opacity={0.75} />
-        <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(180 12 12)" opacity={0.5} />
-        <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(270 12 12)" opacity={0.3} />
-      </svg>
+      <LogoMark className="size-[70%]" />
     </span>
+  );
+}
+
+/** The four tiles alone, in the text colour, without the badge around them. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className={className}>
+      <rect x="3" y="3" width="11" height="7" rx="2.2" />
+      <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(90 12 12)" opacity={0.75} />
+      <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(180 12 12)" opacity={0.5} />
+      <rect x="3" y="3" width="11" height="7" rx="2.2" transform="rotate(270 12 12)" opacity={0.3} />
+    </svg>
   );
 }

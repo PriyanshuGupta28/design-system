@@ -6,6 +6,7 @@ import { CUSTOMIZATION_SCRIPT, DEFAULT_THEME, THEME_SCRIPT } from "@/lib/theme";
 import { SiteFooter } from "./_components/layout/site-footer";
 import { SiteHeader } from "./_components/layout/site-header";
 import { SkipLink } from "./_components/layout/skip-link";
+import { TopBanner } from "./_components/layout/top-banner";
 import { BASE_KEYWORDS, ogImagePath, TAGLINE } from "./_config/seo";
 import { SITE, SITE_URL } from "./_config/site";
 import { JsonLd } from "./_components/seo/json-ld";
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Base UI: own stacking context so portaled popups sit above the page. */}
         <div className="isolate flex min-h-dvh flex-col">
           <SkipLink />
+          <TopBanner />
           <SiteHeader />
           {children}
           <SiteFooter />

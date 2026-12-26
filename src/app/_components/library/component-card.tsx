@@ -9,7 +9,7 @@ import { ComponentThumbnail } from "./component-thumbnails";
  * One component in the library grid: a line drawing of it on a faint grid,
  * its name and what it does. The whole card is one link (the title is
  * stretched over it) and the drawing is decorative. Registration marks
- * appear on hover and keyboard focus.
+ * appear on hover and keyboard focus. Outline card: the grid stays the page's black (or white).
  */
 export function ComponentCard({ title, href, description }: { title: string; href: string; description?: string }) {
   const slug = href.split("/").pop() ?? "";
@@ -21,7 +21,7 @@ export function ComponentCard({ title, href, description }: { title: string; hre
       >
         <CornerMarks kinds={["plus", "plus", "plus", "plus"]} />
       </div>
-      <Card className="w-full gap-0 [--card-padding:calc(var(--spacing)*3)] transition-transform duration-normal ease-standard group-hover/tile:-translate-y-0.5">
+      <Card variant="outline" className="w-full gap-0 [--card-padding:calc(var(--spacing)*3)] transition-transform duration-normal ease-standard group-hover/tile:-translate-y-0.5">
         <div
           aria-hidden="true"
           className="relative flex h-36 items-center justify-center overflow-hidden rounded-lg border bg-background p-3 shadow-well"

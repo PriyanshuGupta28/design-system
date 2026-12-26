@@ -1,7 +1,10 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
-import { SITE_URL } from "../_config/site";
+import { BLUEPRINT_CATEGORIES } from "@/blueprints/registry";
+
+import { allComponents } from "../_config/seo";
+import { SITE, SITE_URL } from "../_config/site";
 
 /**
  * A shadcn-compatible registry built from the source tree, so
@@ -11,6 +14,9 @@ import { SITE_URL } from "../_config/site";
  *    every component imports.
  *  - one item per folder in `components/primitives` and `components/composites`
  *    = that folder's files, plus a dependency on `foundation`.
+ *  - `skill` = the agent skill in `skills/vane`, installed to `.claude/skills/vane`
+ *    (Claude Code); `skill-agents` = the same for `.agents/skills` (Codex, Cursor, VS Code).
+ *  - `registry` = the index of all of them, without file contents.
  *
  * Files keep their `src/…` paths (`target` is set), so the `@/` imports inside
  * them resolve in a project that has the usual `@/* -> src/*` alias.
@@ -20,7 +26,7 @@ import { SITE_URL } from "../_config/site";
 const ROOT = process.cwd();
 
 /** Examples-only files that `foundation` leaves out. */
-const EXCLUDED = new Set(["src/styles/blueprints.css", "src/styles/tokens/palette-blueprints.css"]);
+const EXCLUDED = new Set(["src/styles/blueprints.css"]);
 const FOUNDATION_DIRS = ["src/lib", "src/icons", "src/styles"];
 const FOUNDATION_FILES = ["src/hooks/index.ts", "src/hooks/use-theme.ts"];
 const GROUPS = ["src/components/primitives", "src/components/composites"];
@@ -45,6 +51,24 @@ export interface RegistryItem {
   docs?: string;
 }
 
+/** One line of `/r/registry.json`: an item without its files. */
+export interface RegistryIndexItem {
+  name: string;
+  type: "registry:file";
+  title: string;
+  description: string;
+  categories?: string[];
+  /** What a search can match on: the parts a blueprint uses and the words it shows. */
+  meta?: { uses: string[]; text: string };
+}
+
+export interface RegistryIndex {
+  $schema: string;
+  name: string;
+  homepage: string;
+  items: RegistryIndexItem[];
+}
+
 function walk(dir: string): string[] {
   return readdirSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ ROOT, dir)).flatMap((name) => {
     const rel = `${dir}/${name}`;
@@ -55,10 +79,20 @@ function walk(dir: string): string[] {
 function toFile(rel: string): RegistryFile {
   let content = readFileSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ ROOT, rel), "utf8");
   if (rel === "src/styles/globals.css") {
-    // The sheet imports the Origin gallery's palette and bridge; consumers do not get those.
+    // The sheet imports the gallery's bridge; consumers do not get that.
     content = content
       .split("\n")
-      .filter((line) => !/palette-blueprints|blueprints\.css/.test(line))
+      .filter((line) => !line.includes("blueprints.css"))
+      .join("\n");
+  }
+  if (rel === "src/hooks/index.ts") {
+    // Only some hooks ship; re-exporting the others would not compile.
+    content = content
+      .split("\n")
+      .filter((line) => {
+        const hook = line.match(/from "\.\/([^"]+)"/)?.[1];
+        return !hook || FOUNDATION_FILES.includes(`src/hooks/${hook}.ts`);
+      })
       .join("\n");
   }
   return { path: rel, type: "registry:file", target: `~/${rel}`, content };
@@ -212,15 +246,111 @@ function exampleItem(name: string): RegistryItem | null {
   };
 }
 
+/* ------------------------------------------------------------------- skill */
+
+const SKILL_DIR = "skills/vane";
+/** The address the skill is written with; installs get the real one. */
+const SKILL_SITE_URL = "http://localhost:3000";
+
+/** Where agents look for skills in a project. */
+const SKILL_TARGETS = { skill: ".claude", "skill-agents": ".agents" } as const;
+type SkillName = keyof typeof SKILL_TARGETS;
+const isSkill = (name: string): name is SkillName => Object.hasOwn(SKILL_TARGETS, name);
+
+function skillItem(name: SkillName): RegistryItem {
+  const folder = SKILL_TARGETS[name];
+  return {
+    $schema: SCHEMA,
+    name,
+    type: "registry:file",
+    title: "Agent skill",
+    description: `Teaches a coding agent to build with ${SITE.name}. Installs to ${folder}/skills/vane.`,
+    dependencies: [],
+    registryDependencies: [],
+    files: walk(SKILL_DIR)
+      .filter((rel) => rel.endsWith(".md"))
+      .sort()
+      .map((rel) => ({
+        ...toFile(rel),
+        target: `~/${folder}/${rel}`,
+        content: toFile(rel).content.replaceAll(SKILL_SITE_URL, SITE_URL),
+      })),
+    docs: `Connect the MCP server too: ${SITE_URL}/docs/mcp`,
+  };
+}
+
+/* ------------------------------------------------------------------- index */
+
+const MAX_INDEX_TEXT = 240;
+
+/** The parts a blueprint imports and the words it shows, read from its source. */
+function blueprintMeta(name: string): { uses: string[]; text: string } {
+  const source = toFile(`${DEMOS}/${name}.tsx`).content;
+  const uses = new Set<string>();
+  for (const [, names, spec] of source.matchAll(/import\s+(?:type\s+)?(?:\{([^}]*)\}|[^"']*?)\s*from\s+["']([^"']+)["']/g)) {
+    if (spec === "@/components") {
+      for (const part of (names ?? "").split(",")) {
+        const owner = barrelOwner(part.trim().replace(/^type\s+/, ""));
+        if (owner) uses.add(owner);
+      }
+    } else if (spec.startsWith("@/lib/")) continue;
+    else if (spec.startsWith("@/")) uses.add(spec.split("/").pop() as string);
+    else if (spec !== "react" && spec !== "lucide-react") uses.add(spec);
+  }
+  const shown = source.matchAll(
+    />\s*([A-Za-z][^<>{}=;]*?)\s*(?=[<{])|\b(?:placeholder|aria-label|title|label|name)(?:=|:\s*)"([^"]+)"/g,
+  );
+  const text = [...new Set([...shown].map(([, jsx, attribute]) => (jsx ?? attribute).replace(/\s+/g, " ")))].join(" · ");
+  return { uses: [...uses].sort(), text: text.length > MAX_INDEX_TEXT ? `${text.slice(0, MAX_INDEX_TEXT)}…` : text };
+}
+
+/** `/r/registry.json`: everything that can be installed, without file contents. */
+export function registryIndex(): RegistryIndex {
+  const item = ({ name, title, description }: RegistryItem): RegistryIndexItem => ({
+    name,
+    type: "registry:file",
+    title,
+    description,
+  });
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: SITE.name.toLowerCase(),
+    homepage: SITE_URL,
+    items: [
+      item(foundation()),
+      item(skillItem("skill")),
+      item(skillItem("skill-agents")),
+      ...allComponents().map(({ slug, title, summary, group }) => ({
+        name: slug,
+        type: "registry:file" as const,
+        title,
+        description: summary,
+        categories: [group],
+      })),
+      ...BLUEPRINT_CATEGORIES.flatMap((category) =>
+        category.ids.map((id) => ({
+          name: id,
+          type: "registry:file" as const,
+          title: `${category.title} ${id.split("-").pop()}`,
+          description: `A ready-made ${category.title.toLowerCase()} blueprint.`,
+          categories: [category.slug],
+          meta: blueprintMeta(id),
+        })),
+      ),
+    ],
+  };
+}
+
 export function registryNames(): string[] {
   const components = GROUPS.flatMap((group) =>
     readdirSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ ROOT, group)).filter((name) => statSync(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ ROOT, group, name)).isDirectory()),
   );
-  return ["foundation", ...components.sort(), ...exampleNames()];
+  return ["registry", "foundation", ...Object.keys(SKILL_TARGETS), ...components.sort(), ...exampleNames()];
 }
 
 export function registryItem(name: string): RegistryItem | null {
   if (name === "foundation") return foundation();
+  if (isSkill(name)) return skillItem(name);
   if (/^[a-z]+-\d{2,}$/.test(name) && !exists(`src/components/primitives/${name}/index.ts`)) return exampleItem(name);
   const group = GROUPS.find((g) => {
     try {

@@ -9,12 +9,12 @@ import { DOCS_NAV } from "../../_config/docs-navigation";
 import { isActivePath } from "./is-active-path";
 
 interface DocsNavProps {
-  /** Called after a link is chosen (e.g. to close the mobile drawer). */
+  /** Called after a link is chosen (e.g. to close the phone menu). */
   onNavigate?: () => void;
   className?: string;
 }
 
-/** Grouped docs links with the current page marked. Desktop sidebar + mobile drawer. */
+/** Grouped docs links with the current page marked. Desktop sidebar + phone menu. */
 export function DocsNav({ onNavigate, className }: DocsNavProps) {
   const pathname = usePathname();
 

@@ -92,20 +92,6 @@ export function hatch(x: number, y: number, w: number, h: number, gap = 9, seed 
   return d;
 }
 
-/** A tick every `step` along a line, longer every `major`; the edge of a ruler or protractor. */
-export function ticks(x: number, y: number, count: number, step: number, long = 10, short = 5, major = 5, dir: "down" | "up" | "right" | "left" = "down") {
-  let d = "";
-  for (let i = 0; i <= count; i++) {
-    const len = i % major === 0 ? long : short;
-    const p = i * step;
-    if (dir === "down") d += `M${x + p} ${y}v${len}`;
-    else if (dir === "up") d += `M${x + p} ${y}v${-len}`;
-    else if (dir === "right") d += `M${x} ${y + p}h${len}`;
-    else d += `M${x} ${y + p}h${-len}`;
-  }
-  return d;
-}
-
 /** A margin note in the hand font. */
 export function Note({ x, y, rotate = 0, size = 26, anchor = "start", children }: { x: number; y: number; rotate?: number; size?: number; anchor?: "start" | "middle" | "end"; children: ReactNode }) {
   return (

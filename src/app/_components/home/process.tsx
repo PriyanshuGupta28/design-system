@@ -206,7 +206,7 @@ export function Process() {
             <span className="font-mono text-xs text-muted-foreground md:hidden">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="text-lg font-semibold tracking-tight">{move.title}</h3>
             <p className="text-sm text-pretty text-muted-foreground">{move.body}</p>
-            <code className="border bg-surface px-2.5 py-1 font-mono text-xs">{move.code}</code>
+            <code className="border px-2.5 py-1 font-mono text-xs">{move.code}</code>
           </li>
         ))}
       </ol>

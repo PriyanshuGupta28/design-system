@@ -1,6 +1,9 @@
-import { BLUEPRINT_COUNT } from "@/blueprints/registry";
+import Link from "next/link";
 
-import { AgentsBackdrop, BlueprintsBackdrop, LibraryBackdrop, LoopBackdrop } from "../_components/blueprint/backdrops";
+import { BLUEPRINT_COUNT } from "@/blueprints/registry";
+import { ButtonLink } from "@/components";
+
+import { AgentsBackdrop, BlueprintsBackdrop } from "../_components/blueprint/backdrops";
 import { AgentFigures } from "../_components/home/agent-figures";
 import { BlueprintsTeaser } from "../_components/home/blueprints-teaser";
 import { Closing } from "../_components/home/closing";
@@ -9,13 +12,11 @@ import { LibraryBrowser } from "../_components/home/library-browser";
 import { Section } from "../_components/home/marks";
 import { Process } from "../_components/home/process";
 import { TokenScroll } from "../_components/home/token-scroll";
-import { DOCS_NAV } from "../_config/docs-navigation";
+import { COMPONENT_SECTIONS } from "../_config/docs-navigation";
 import { BASE_KEYWORDS, ogImagePath, pageMetadata, TAGLINE } from "../_config/seo";
 import { SITE } from "../_config/site";
 
-const COMPONENT_COUNT = DOCS_NAV.flatMap((section) => section.items).filter(
-  (item) => item.href !== "/components",
-).length;
+const COMPONENT_COUNT = COMPONENT_SECTIONS.flatMap((section) => section.items).length;
 
 export const metadata = pageMetadata({
   title: `${SITE.name}: ${TAGLINE} for React, Tailwind CSS and Base UI`,
@@ -39,27 +40,25 @@ function Heading({ id, eyebrow, title, children }: { id: string; eyebrow: string
   );
 }
 
-const LIBRARY_GROUPS = DOCS_NAV.filter((section) => section.title !== "Getting started");
-
 export default function HomePage() {
   return (
-    <main id="main-content" className="flex flex-1 flex-col">
+    <main id="main-content" className="flex flex-1 flex-col overflow-x-clip">
       <Hero componentCount={COMPONENT_COUNT} />
 
       <div className="mx-auto w-full max-w-page flex-1 border-x border-border">
-        <Section aria-labelledby="anatomy-heading" className="flex flex-col gap-12 px-4 py-20 md:px-6">
-          <Heading id="anatomy-heading" eyebrow="Tokens" title="Every value has a name">
-            Scroll to take a button apart. Each measurement points at a token: rename it once and the whole library follows.
-          </Heading>
-          <TokenScroll />
+        <Section aria-labelledby="anatomy-heading">
+          <TokenScroll>
+            <Heading id="anatomy-heading" eyebrow="Tokens" title="Every value has a name">
+              Keep scrolling to edit this file. Change a value once and every component follows.
+            </Heading>
+          </TokenScroll>
         </Section>
 
-        <Section aria-labelledby="library-heading" className="flex flex-col gap-10 bg-surface px-4 py-20 md:px-6">
-          <LibraryBackdrop />
+        <Section aria-labelledby="library-heading" className="flex flex-col gap-10 px-4 py-20 md:px-6">
           <Heading id="library-heading" eyebrow="Library" title={`${COMPONENT_COUNT} components, all live`}>
             Every one is a real component with a preview, its variants and a snippet to copy.
           </Heading>
-          <LibraryBrowser groups={LIBRARY_GROUPS} total={COMPONENT_COUNT} />
+          <LibraryBrowser groups={COMPONENT_SECTIONS} total={COMPONENT_COUNT} />
         </Section>
 
         <Section aria-labelledby="blueprints-heading" className="flex flex-col gap-10 px-4 py-20 md:px-6">
@@ -76,10 +75,15 @@ export default function HomePage() {
             Most generated UI drifts because nothing tells the model where things go or which values are allowed. Here the answers are in the files.
           </Heading>
           <AgentFigures />
+          <div className="flex flex-wrap justify-center gap-3">
+            <ButtonLink render={<Link href="/docs/mcp" />}>Connect the MCP server</ButtonLink>
+            <ButtonLink render={<Link href="/docs/skill" />} variant="outline">
+              Install the skill
+            </ButtonLink>
+          </div>
         </Section>
 
-        <Section aria-labelledby="process-heading" className="flex flex-col gap-12 bg-surface px-4 py-20 md:px-6">
-          <LoopBackdrop />
+        <Section aria-labelledby="process-heading" className="flex flex-col gap-12 px-4 py-20 md:px-6">
           <Heading id="process-heading" eyebrow="The loop" title="Four moves, the same every time">
             Watch an agent work through the rules. It reads, places, styles and verifies, and lands in the same spot every run.
           </Heading>

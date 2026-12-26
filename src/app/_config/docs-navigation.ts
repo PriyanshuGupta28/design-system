@@ -14,7 +14,18 @@ const component = (title: string, slug: string, description: string): NavItem =>
 export const DOCS_NAV: readonly NavSection[] = [
   {
     title: "Getting started",
-    items: [{ title: "Overview", href: "/components" }],
+    items: [
+      { title: "Overview", href: "/components" },
+      { title: "MCP server", href: "/docs/mcp" },
+      { title: "Agent skill", href: "/docs/skill" },
+    ],
+  },
+  {
+    title: "Foundations",
+    items: [
+      { title: "Colours", href: "/docs/colors" },
+      { title: "Typography", href: "/docs/typography" },
+    ],
   },
   {
     title: "Actions",
@@ -91,7 +102,7 @@ export const DOCS_NAV: readonly NavSection[] = [
   },
 ];
 
-/** Every section except "Getting started": the component categories. */
+/** The component categories: the sections whose pages are components, not guides. */
 export const COMPONENT_SECTIONS = DOCS_NAV.filter(
-  (section) => section.title !== "Getting started",
+  (section) => section.items.some((item) => item.href.startsWith("/components/")),
 );

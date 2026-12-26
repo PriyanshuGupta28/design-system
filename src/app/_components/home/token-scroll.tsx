@@ -1,110 +1,149 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Slider, Switch } from "@/components";
-import { useScrollProgress } from "@/hooks";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Checkbox,
+  Input,
+  Slider,
+  Switch,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/components";
+import { useScrollProgress, useThemeCustomization } from "@/hooks";
 import { buildVars, hslToHex } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-import { TokensBackdrop } from "../blueprint/backdrops";
-import { CornerMarks } from "./marks";
+const NOTES = ["One token rounds every corner.", "One token colours every control.", "One token sets every gap and height."] as const;
 
-const PHASES = [
-  { name: "Radius", token: "--ds-radius-md", note: "One token sets every corner." },
-  { name: "Colour", token: "--ds-color-primary", note: "Named by intent. An accent is one override." },
-  { name: "Spacing", token: "--spacing", note: "A 4px unit under every gap and height." },
-] as const;
+const RADIUS_END = 16;
+const SPACING_START = 4;
+const SPACING_END = 5.5;
+/* Red-orange round to blue: the sweep never passes through purple. */
+const HUE_START = 12;
+const HUE_SWEEP = 200;
 
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
-/** Splits overall progress into the active phase and how far through it we are. */
+/** Which token is being edited, and how far through its change we are. The last fifth of each turn holds still. */
 function locate(progress: number) {
-  const scaled = progress * PHASES.length;
-  const index = Math.min(PHASES.length - 1, Math.floor(scaled));
-  return { index, local: clamp(scaled - index) };
+  const scaled = progress * NOTES.length;
+  const index = Math.min(NOTES.length - 1, Math.floor(scaled));
+  return { index, local: ease(Math.min(1, (scaled - index) * 1.25)) };
+}
+
+/** One declaration in the file. The one being edited is at full strength, with a caret after its value. */
+function Declaration({ name, active, children }: { name: string; active: boolean; children: ReactNode }) {
+  return (
+    <span className={cn("block pl-[2ch] transition-colors duration-normal ease-standard", active ? "text-foreground" : "text-muted-foreground")}>
+      {name}: <span className={cn(active && "font-semibold")}>{children}</span>;
+      <span aria-hidden="true" className={cn("ml-1 inline-block h-[1em] w-0.5 translate-y-[0.15em] bg-foreground", active ? "animate-caret" : "opacity-0")} />
+    </span>
+  );
 }
 
 /**
- * Scrolling scrubs three tokens on a real piece of UI. The track is tall and
- * the stage inside it is pinned; scroll position becomes the value of the
- * token being shown (radius, then an accent hue, then the spacing unit), set
- * as CSS variables on a wrapper, so the components are not mocked.
+ * Scrolling edits a CSS file. The track is tall and the stage inside it is
+ * pinned, heading included; scroll position becomes the value of the token
+ * being edited (radius, then colour, then the spacing unit). The same values
+ * are set as CSS variables on the wrapper around the components, so nothing
+ * on the right is mocked. It starts from the visitor's own theme. Phones get a
+ * shorter card, because the whole stage has to fit one small screen.
  */
-export function TokenScroll() {
+export function TokenScroll({ children }: { children: ReactNode }) {
   const { ref, progress } = useScrollProgress<HTMLDivElement>();
+  const { customization } = useThemeCustomization();
   const { index, local } = locate(progress);
 
-  const radius = index === 0 ? ease(local) * 28 : 28;
-  const hue = index === 0 ? null : index === 1 ? 262 + local * 300 : 562;
-  const accent = hue === null ? null : hslToHex(hue, 0.78, 0.52);
-  const spacing = index === 2 ? 4 + ease(local) * 2.5 : 4;
+  const radius = Math.round(index === 0 ? customization.radius + local * (RADIUS_END - customization.radius) : RADIUS_END);
+  const accent = index === 0 ? customization.accent : hslToHex(HUE_START + (index === 1 ? local : 1) * HUE_SWEEP, 0.72, 0.5);
+  const spacing = index === 2 ? SPACING_START + local * (SPACING_END - SPACING_START) : SPACING_START;
 
   const vars = {
-    ...buildVars({ accent, tone: "neutral", radius: Math.round(radius) }),
-    // `-inner` is derived from md at :root, so it must be derived again here.
+    ...buildVars({ accent, tone: customization.tone, radius }),
+    // `-inner` and `-inset` are derived at :root, so they must be derived again here.
     "--ds-radius-md-inner": "max(0rem, calc(var(--ds-radius-md) - 1px))",
     "--ds-radius-xl-inner": "max(0rem, calc(var(--ds-radius-xl) - 1px))",
+    "--ds-radius-md-inset": "max(0rem, calc(var(--ds-radius-md) - 3px))",
     "--spacing": `${spacing}px`,
   } as CSSProperties;
 
-  const readout = index === 0 ? `${Math.round(radius)}px` : index === 1 ? (accent ?? "ink").toUpperCase() : `${spacing.toFixed(1)}px`;
-
   return (
-    <div ref={ref} className="relative -mx-4 h-[420vh] md:-mx-6">
-      <div className="sticky top-header isolate flex h-below-header items-center overflow-hidden px-4 md:px-6">
-        <TokensBackdrop />
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-          {/* Left: what is being scrubbed */}
-          <div className="flex flex-col gap-6 lg:gap-10">
-            <ol className="flex gap-6 lg:flex-col lg:gap-3">
-              {PHASES.map((phase, i) => (
-                <li key={phase.name} className={cn("flex items-baseline gap-3 transition-opacity duration-slow ease-standard", i === index ? "opacity-100" : "opacity-25")}>
-                  <span className="font-mono text-xs">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="text-xl font-semibold tracking-tight md:text-4xl">{phase.name}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="flex flex-col gap-2">
-              <p aria-live="off" className="font-mono text-6xl leading-none font-semibold tracking-tighter tabular-nums md:text-8xl">
-                {readout}
-              </p>
-              <p className="font-mono text-sm text-muted-foreground">{PHASES[index]?.token}</p>
-              <p className="max-w-sm text-pretty text-muted-foreground">{PHASES[index]?.note}</p>
-            </div>
-            <div aria-hidden="true" className="relative h-px w-full max-w-sm bg-border">
-              <span className="absolute inset-y-0 left-0 w-full origin-left bg-foreground" style={{ transform: `scaleX(${progress})`, height: 1 }} />
-              {[0, 1 / 3, 2 / 3, 1].map((tick) => (
-                <span key={tick} className="absolute -top-1 h-2 w-px bg-foreground" style={{ left: `${tick * 100}%` }} />
-              ))}
-            </div>
+    <div ref={ref} className="relative h-[340vh]">
+      <div className="sticky top-header flex h-below-header flex-col items-center justify-center gap-4 overflow-hidden px-4 pb-4 sm:gap-6 md:gap-10 md:px-6 md:pb-6">
+        {children}
+
+        <div className="grid w-full max-w-6xl items-center gap-4 sm:gap-6 lg:min-h-96 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+          <div className="flex flex-col gap-3 lg:gap-5">
+            <pre className="font-mono text-sm leading-relaxed sm:text-base lg:text-lg xl:text-2xl">
+              <code>
+                <span className="block text-muted-foreground">{":root {"}</span>
+                <Declaration name="--ds-radius-md" active={index === 0}>
+                  {radius}px
+                </Declaration>
+                <Declaration name="--ds-color-primary" active={index === 1}>
+                  {accent ? (
+                    accent.toUpperCase()
+                  ) : (
+                    <>
+                      <span className="dark:hidden">#09090B</span>
+                      <span className="hidden dark:inline">#FAFAFA</span>
+                    </>
+                  )}
+                </Declaration>
+                <Declaration name="--spacing" active={index === 2}>
+                  {spacing.toFixed(1)}px
+                </Declaration>
+                <span className="block text-muted-foreground">{"}"}</span>
+              </code>
+            </pre>
+            <p className="hidden text-pretty text-muted-foreground sm:block lg:text-lg">{NOTES[index]}</p>
           </div>
 
-          {/* Right: the real thing, wearing those values */}
-          <div className="relative">
-            <CornerMarks kinds={["plus", "plus", "plus", "plus"]} className="m-0" />
-            <div inert style={vars} className="relative flex items-center justify-center border border-dashed p-6 md:p-10">
-              <Card className="w-full max-w-sm">
-                <CardHeader>
-                  <CardTitle as="h3">New project</CardTitle>
-                  <CardDescription>Every value in this card is a token.</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  <Input aria-label="Project name" placeholder="Project name" tabIndex={-1} readOnly />
-                  <div className="flex items-center justify-between">
-                    <Badge variant="outline">Private</Badge>
-                    <Switch aria-label="Notifications" defaultChecked tabIndex={-1} />
-                  </div>
-                  <Slider defaultValue={[58]} getAriaLabel={() => "Capacity"} />
-                  <div className="flex justify-end gap-2">
-                    <Button variant="outline" size="sm" tabIndex={-1}>
-                      Cancel
-                    </Button>
-                    <Button size="sm" tabIndex={-1}>
-                      Create
-                    </Button>
-                  </div>
+          <div inert style={vars} className="grid items-center gap-4 sm:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+            <Card>
+              <CardHeader>
+                <CardTitle as="h3">New project</CardTitle>
+                <CardDescription className="hidden sm:block">Private until you share it.</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-4">
+                <Input aria-label="Project name" placeholder="Project name" readOnly />
+                <div className="flex items-center justify-between">
+                  <Badge variant="outline">Private</Badge>
+                  <Switch aria-label="Private" defaultChecked />
+                </div>
+                <Slider defaultValue={[58]} getAriaLabel={() => "Capacity"} className="hidden sm:flex" />
+                <div className="flex justify-end gap-2">
+                  <Button variant="outline" size="sm">
+                    Cancel
+                  </Button>
+                  <Button size="sm">Create</Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="hidden flex-col gap-4 sm:flex">
+              <ToggleGroup aria-label="Range" defaultValue={["week"]} className="self-start">
+                <ToggleGroupItem value="day">Day</ToggleGroupItem>
+                <ToggleGroupItem value="week">Week</ToggleGroupItem>
+                <ToggleGroupItem value="month">Month</ToggleGroupItem>
+              </ToggleGroup>
+              <Card>
+                <CardContent className="gap-4">
+                  {["Copy written", "Images added", "Domain connected"].map((task, i) => (
+                    <div key={task} className="flex items-center gap-3">
+                      <Checkbox aria-label={task} defaultChecked={i < 2} />
+                      <span>{task}</span>
+                    </div>
+                  ))}
+                  <Button>Publish</Button>
                 </CardContent>
               </Card>
             </div>

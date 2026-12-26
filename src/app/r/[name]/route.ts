@@ -1,6 +1,6 @@
-import { registryItem, registryNames } from "../../_lib/registry";
+import { registryIndex, registryItem, registryNames } from "../../_lib/registry";
 
-/** `/r/button.json`: the install registry item for one component (see `_lib/registry.ts`). */
+/** `/r/button.json`: the install registry item for one component; `/r/registry.json`: the index (see `_lib/registry.ts`). */
 export function generateStaticParams() {
   return registryNames().map((name) => ({ name: `${name}.json` }));
 }
@@ -12,7 +12,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/r/[name]
   // answer 404 rather than 500.
   let item = null;
   try {
-    item = name.endsWith(".json") ? registryItem(name.slice(0, -".json".length)) : null;
+    if (name === "registry.json") item = registryIndex();
+    else if (name.endsWith(".json")) item = registryItem(name.slice(0, -".json".length));
   } catch {
     item = null;
   }
