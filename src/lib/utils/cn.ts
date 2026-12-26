@@ -27,17 +27,18 @@ function flatten(input: ClassValue, out: string[]) {
 /**
  * tailwind-merge taught our custom theme names, so conflicts between them
  * resolve (e.g. `duration-fast` vs `duration-slow`, `h-header` vs `h-10`).
- * Colours, radius and shadow tokens need no entry: tailwind-merge already
- * groups any `bg-*`, `text-*`, `rounded-*`, `shadow-*` name correctly.
+ * Colours need no entry. Shadows with our own names do: an unknown `shadow-*`
+ * is taken for a shadow colour, so it would survive a `shadow-lg` override.
  *
  * When you add a token to `theme.css` under `--spacing-*`, `--container-*`,
- * `--ease-*`, `--radius-*` or `--background-image-*`, or a custom `@utility`,
+ * `--ease-*`, `--radius-*`, `--shadow-*` or `--background-image-*`, or a custom `@utility`,
  * add its name here too.
  */
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      radius: ["md-inner", "xl-inner"],
+      radius: ["md-inner", "xl-inner", "md-inset"],
+      shadow: ["popup", "well", "thumb"],
       spacing: ["header", "below-header", "sidebar", "toc"],
       container: ["content", "page"],
       ease: ["standard", "emphasized"],
