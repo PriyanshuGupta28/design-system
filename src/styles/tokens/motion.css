@@ -173,6 +173,11 @@
   }
 }
 
+@keyframes ds-hop {
+  40% {
+    transform: translateY(-0.3em);
+  }
+}
 @keyframes ds-caret {
   50% {
     opacity: 0;

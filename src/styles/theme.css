@@ -4,12 +4,12 @@
  * Maps --ds-* tokens to Tailwind v4 theme variables so they become
  * utilities (bg-primary, rounded-md, shadow-lg, duration-fast …).
  *
- * The default Tailwind colour palette is REMOVED (`--color-*: initial`)
- * so `bg-blue-500`-style classes do not exist — only tokens can be used.
+ * Tailwind's default palette stays on, so an app can use `bg-blue-500` or
+ * `var(--color-teal-700)`. Library components never do: they only use the
+ * roles below, which follow the theme (ESLint checks this).
  * When you add a token in tokens/*.css, map it here too.
  */
 @theme inline {
-  --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -50,6 +50,7 @@
   --radius-full: var(--ds-radius-full);
   --radius-md-inner: var(--ds-radius-md-inner);
   --radius-xl-inner: var(--ds-radius-xl-inner);
+  --radius-md-inset: var(--ds-radius-md-inset);
 
   /* bg-{ink|danger|secondary}-{sheen|sheen-hover|rim}, bg-{ink|surface}-glow, bg-surface-rim */
   --background-image-hue-wheel: var(--ds-effect-hue-wheel);
@@ -92,6 +93,22 @@
 
 /* Dark mode is driven by <html data-theme="dark">, not the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * on-ink: an ink surface that holds other components. It re-points the everyday
+ * colour roles at ink, so text, ghost buttons, focus rings and drawings inside
+ * it read correctly in both themes and with a visitor's accent.
+ */
+@utility on-ink {
+  --ds-color-background: var(--ds-color-ink);
+  --ds-color-foreground: var(--ds-color-ink-foreground);
+  --ds-color-ring: var(--ds-color-ink-foreground);
+  --ds-color-muted-foreground: color-mix(in oklab, var(--ds-color-ink-foreground) 72%, var(--ds-color-ink));
+  --ds-color-muted: color-mix(in oklab, var(--ds-color-ink-foreground) 14%, var(--ds-color-ink));
+  --ds-color-border: color-mix(in oklab, var(--ds-color-ink-foreground) 24%, var(--ds-color-ink));
+  background-color: var(--ds-color-ink);
+  color: var(--ds-color-ink-foreground);
+}
 
 /* duration-fast / duration-normal / duration-slow */
 @utility duration-fast {
@@ -159,6 +176,10 @@
 }
 @utility animate-orbit {
   animation: ds-orbit 80s linear infinite;
+}
+/* One hop, for a letter or a small part; stagger it with --hop-delay. Use it behind `motion-safe:`. */
+@utility animate-hop {
+  animation: ds-hop 420ms var(--ds-ease-standard) var(--hop-delay, 0ms) both;
 }
 @utility animate-caret {
   animation: ds-caret 1s steps(1) infinite;

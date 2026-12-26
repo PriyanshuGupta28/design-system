@@ -13,4 +13,6 @@
   /* Inside a 1px ring: keeps nested corners concentric. */
   --ds-radius-md-inner: max(0rem, calc(var(--ds-radius-md) - 1px));
   --ds-radius-xl-inner: max(0rem, calc(var(--ds-radius-xl) - 1px));
+  /* Inside a 1px ring plus 2px of padding (p-0.5): segments in a segmented control. */
+  --ds-radius-md-inset: max(0rem, calc(var(--ds-radius-md) - 3px));
 }

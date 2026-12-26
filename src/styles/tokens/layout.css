@@ -5,7 +5,8 @@
  *           max-w-content, max-w-page  (see theme.css)
  */
 :root {
-  --ds-layout-header-height: 3.5rem;
+  /* The floating bar and the gap above and below it. */
+  --ds-layout-header-height: 4.5rem;
   --ds-layout-below-header: calc(100dvh - var(--ds-layout-header-height));
   --ds-layout-sidebar-width: 16rem;
   --ds-layout-toc-width: 14rem;
