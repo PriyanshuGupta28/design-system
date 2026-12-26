@@ -5,6 +5,7 @@
 | File | Holds | Tailwind utilities |
 |---|---|---|
 | `tokens/palette.css` | `--palette-*` raw colours | none (intentionally) |
+| Tailwind's own theme | `--color-{hue}-{step}`, 26 hues | `bg-teal-600` …: for apps and blueprints, never in library components |
 | `tokens/colors.css` | `--ds-color-*` semantic colours, light + dark | `bg-*`, `text-*`, `border-*`, `outline-*`, `ring-*`, `fill-*` … |
 | `tokens/radius.css` | `--ds-radius-*` | `rounded-*` |
 | `tokens/shadow.css` | `--ds-shadow-*` (per theme) | `shadow-*` |
@@ -60,7 +61,9 @@ registered is mistaken for a colour and silently deletes the element's
 `bg-{colour}` class.**
 
 `--radius-md-inner` (`max(0, radius - 1px)`; radii are `0` by default, see tokens/radius.css) is for a layer inside a 1px ring, so nested
-corners stay concentric.
+corners stay concentric. `--radius-md-inset` (`max(0, radius - 3px)`) is for a segment inside a
+`rounded-md border p-0.5` container (ToggleGroup items). Don't use `rounded-sm` there: it is half
+of `md`, so it looks too square as soon as the theme is rounded.
 
 Layout tokens map to Tailwind's `--spacing-*` namespace (for `h-*`, `w-*`,
 `top-*`…) or its `--container-*` namespace (for `max-w-*`) in `theme.css`.

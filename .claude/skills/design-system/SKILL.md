@@ -25,11 +25,13 @@ src/
 │   ├── not-found.tsx             #   404 page; animated drawing in _components/not-found/
 │   ├── (docs)/layout.tsx         #   docs shell: sticky left sidebar
 │   ├── (docs)/components/        #   "/components" overview + one folder per component page
-│   ├── _components/layout/       #   site-header, site-footer, header-nav, logo, main-nav, docs-nav, mobile-nav, skip-link
+│   ├── _components/layout/       #   site-header, site-footer, top-banner, header-bar, header-tile, header-tools, star-button, site-link, logo, docs-nav, skip-link
 │   ├── _components/library/      #   component-card, component-thumbnails (one drawing per component)
 │   ├── _components/docs/         #   docs-page, docs-section, component-showcase, install-command, copy-button, previews, code
 │   ├── _lib/registry.ts          #   builds the /r/*.json install registry from the source tree
-│   ├── r/[name]/route.ts         #   serves it (shadcn-compatible)
+│   ├── r/[name]/route.ts         #   serves it (shadcn-compatible); /r/registry.json is the index
+│   ├── _lib/docs-markdown.ts     #   a component page as Markdown; docs/[name]/route.ts serves /docs/{slug}.md
+│   ├── _lib/mcp/                 #   the MCP server's tools; mcp/route.ts serves it at /mcp
 │   └── _config/                  #   site.ts (name, MAIN_NAV), docs-navigation.ts (DOCS_NAV)
 │   ├── (blueprints)/blueprints/      #   "/blueprints" overview + "/blueprints/[category]" galleries
 │   └── _components/blueprints/     #   blueprints-nav, blueprint-card
@@ -58,6 +60,9 @@ src/
 └── types/                        # types shared across tiers
 ```
 
+Outside `src/`: `skills/vane/` is the **consumer** skill, for agents that build
+apps *with* Vane. This skill is for work *on* Vane. Do not mix the two.
+
 Details: [references/architecture.md](references/architecture.md)
 
 ## Non-negotiable rules
@@ -69,8 +74,8 @@ Details: [references/architecture.md](references/architecture.md)
    looks come from `@/lib/recipes` (e.g. `popupSurface`, `controlBase`,
    `focusRing`), not from copy-pasted classes.
 1. **Tokens only.** No hex/rgb/hsl outside `tokens/palette.css`, no arbitrary
-   values (`bg-[#fff]`, `p-[13px]`), no default Tailwind palette (disabled in
-   `theme.css`). Use semantic utilities: `bg-primary`, `text-muted-foreground`,
+   values (`bg-[#fff]`, `p-[13px]`). Tailwind's palette (`bg-blue-500`) exists for apps
+   and blueprints, but library components never use it (ESLint fails). Use semantic utilities: `bg-primary`, `text-muted-foreground`,
    `border-border`, `bg-overlay`, `rounded-md`, `shadow-sm`,
    `duration-fast ease-standard`, `h-header`, `w-sidebar`, `max-w-content`.
    Allowed exceptions, only inside `src/components`:
@@ -136,6 +141,11 @@ Details: [references/architecture.md](references/architecture.md)
 
 [references/docs-site.md](references/docs-site.md).
 
+### Change the MCP server or the consumer skill
+
+[references/agents.md](references/agents.md). Update `skills/vane/` whenever a change
+alters how people install, compose or theme components.
+
 ### Add a hook / icon / util
 
 - **Hook:** add `src/hooks/use-{name}.ts` exporting `use{Name}`, then re-export it from `hooks/index.ts`.
@@ -167,6 +177,15 @@ This is Next.js 16.5 and may differ from your training data. Read
 
 ## Changelog
 
+- 2026-12-26: The header is two ink blocks at the edges of the page width (`max-w-page`, same side padding as the pages): the logo at the far left, everything else at the far right (`layout/header-bar.tsx`). `StarButton` (`layout/star-button.tsx`, `REPO_URL` in `_config/site.ts`) is its one solid button and replaced "Get started", which opened the same page as "Components". No star count: pages are fully static, so it would go stale.
+- 2026-12-26: `ToggleGroupItem` uses the new `rounded-md-inset` (`--ds-radius-md-inset`, md minus the 1px border and 2px padding) instead of `rounded-sm`, so the pressed segment follows the corners of its group at every radius.
+- 2026-12-26: Foundations pages: `/docs/colors` (`PaletteGrid`) and `/docs/typography` (`Specimens`), parts in `_components/foundations/`, values read from the installed `tailwindcss/theme.css` at build time (`_lib/tailwind-theme.ts`). They have a `DOCS_NAV` section and a header dropdown; the header bar is now `max-w-4xl`. **Tailwind's own palette is on again**: `theme.css` no longer clears `--color-*`, so `bg-teal-600` works here and in installs, and `tokens/palette-blueprints.css` (an identical copy) is deleted. Library components still use roles only; an ESLint rule for `src/components` and `src/lib/recipes` enforces it. `COMPONENT_SECTIONS` is now "sections with component pages", not "all but Getting started".
+- 2026-12-26: Devsloka products (`DEVSLOKA_PRODUCTS`, `MAKER` in `_config/site.ts`) are shown in three places: `TopBanner` (home page only, above the header, scrolls away), a "Devsloka" header dropdown ending in a "Made by" line (`NavSection.credit`), and a full-width row at the top of the footer. `SiteLink` picks `next/link` or a new-tab `<a>` from the address; use it wherever a list mixes both. New `animate-hop` utility (`ds-hop`, `--hop-delay`).
+- 2026-12-26: Footer links lost their sliding arrows (the owner found them AI-looking). Hover and focus turn the word into a solid `bg-primary` block (`linkBlock` in `layout/site-footer.tsx`), with no transition. Do not add arrow glyphs that slide or fade in on links.
+- 2026-12-26: Landing page cleaned up at the owner's request. **Every landing section sits on `bg-background`**; do not use `bg-surface` as a section band (it reads as an off grey next to the black page). The hero has no guide lines or edge drawings: beside the headline are two working controls, `HeroCorners` and `HeroColour` (`home/hero-controls.tsx`), which drive `useThemeCustomization`; `hero-theme-picker.tsx` is gone. `TokenScroll` is a CSS file being edited by scrolling (heading pinned with it, passed as `children`), with real components on the right wearing the same values; its colour sweep avoids purple. The Tokens, Library, Loop and Hero backdrops and their helpers (`Arcs`, `Pencil`, `SetSquare`, `Protractor`, `ticks`) were removed; only Blueprints and Agents keep one. `ComponentCard` uses the `outline` card. `main` on the home page is `overflow-x-clip` because the corner marks overhang the rails.
+- 2026-12-25: Navbar redesigned from a reference the owner chose: a compact ink bar floating at the top, sticky (`layout/header-bar.tsx`, `--ds-layout-header-height` is now `4.5rem`: the bar plus its gaps). Logo tile left; links, the "Agents" dropdown (MCP server, Agent skill), two icon settings and a paper "Get started" button right. It uses our `NavigationMenu`; dropdown rows have a drawn tile (`layout/header-tile.tsx`). The current page is only a full-strength word. Corners come from the radius tokens, so the bar is square until a visitor rounds the site. `MAIN_NAV` takes pages or groups (`NavSection`). Below `lg`, "Menu" opens a panel under the bar with the links and `DocsNav`. New utility `on-ink` (theme.css): put it on an ink surface that holds other components and the colour roles inside follow ink, including a visitor's accent; give popups on it `shadow-lg`, because `shadow-popup` has a white top edge. `cn` now knows `shadow-popup|well|thumb`, so such an override wins. `ThemeCustomizer` gained a `trigger` prop; `LogoMark` is the logo without its badge. **The owner rejected, so do not bring back:** the scroll-progress line, a line under the current link, the "sheet 01" caption and corner marks, card-index tabs, and a bar that unfolds into large panels.
+- 2026-12-25: Pages for the MCP server and the skill (`/docs/mcp`, `/docs/skill`), linked from the header, sidebar, footer and the home page's agents section. The header nav now shows from `lg` (was `md`). `useSiteOrigin` holds the served address for copyable commands. Count components with `COMPONENT_SECTIONS`, not `DOCS_NAV`, which has non-component entries too.
+- 2026-12-25: Agent access for people who build with Vane (see references/agents.md): an MCP server at `/mcp` (`app/_lib/mcp/`, `@modelcontextprotocol/server`, `zod`), component docs as Markdown at `/docs/{slug}.md` (read from the page's element tree), a registry index at `/r/registry.json`, and the consumer skill `skills/vane/`, installable from `/r/skill.json`. Fixed: `foundation` shipped a `hooks/index.ts` that re-exported hooks it did not include, so every install failed to type-check.
 - 2026-12-10: Navbar redesigned as a drawing's title block: three cells split by hairlines (brand with a "React · sheet 01" line, a numbered index, tools), registration marks where the header edge meets the page rails, and a scroll-progress line with a plus marker along the bottom edge (`layout/header-progress.tsx`, DOM-driven, no state). The links (`layout/header-nav.tsx`) are plain words with room around them; one dimension line (hairline with an end tick each side) slides under the hovered or current link. Square, no pills, no frames.
 - 2026-12-10: The loop section is an assembly line (`home/process.tsx`): one part rides a rail through four gates (read, place, style, verify), each gate keeping its mark; the terminal version is gone. Agents and loop backdrops are drawn once and mirrored for the right side so both edges match. The footer ruler was removed.
 - 2026-12-10: Landing backdrops (`blueprint/backdrops.tsx`, `blueprint/hand.tsx`): each section has a drawing behind it (instruments, arcs, hatching, wiring, margin notes in the Caveat hand font, `font-hand`). Marks come from a seeded hand-drawn generator (`handLine`, `handCircle`, `handArrow`, `hatch`, `ticks`), so they are deterministic but not machine-ruled, and draw on via `DrawPath`. Keep them at the section edges, hidden below `md`, and `aria-hidden`; sections that hold a backdrop use `isolate` so `-z-10` stays inside them.

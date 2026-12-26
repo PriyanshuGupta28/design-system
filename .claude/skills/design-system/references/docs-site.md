@@ -11,10 +11,12 @@ design-system components itself.
 | `/` | `(marketing)/page.tsx` | Home page sections, full width |
 | `/components` | `(docs)/components/page.tsx` | Docs shell, cards built from `DOCS_NAV` |
 | `/components/{name}` | `(docs)/components/{name}/page.tsx` | Docs shell + TOC |
+| `/docs/colors`, `/docs/typography` | `(docs)/docs/{colors,typography}/page.tsx` | Docs shell + TOC; values come from `_lib/tailwind-theme.ts`, class names must be written out in the page |
+| `/docs/mcp`, `/docs/skill` | `(docs)/docs/{mcp,skill}/page.tsx` | Docs shell + TOC (see agents.md) |
 
 ```
 ┌──────────────────────── SiteHeader (sticky, h-header) ────────────────────────┐
-│ [☰ <lg]  Name   Home  Components                          [☀ ☾ 🖥 ThemeSwitcher] │
+│ [▚ Vane]      [Components  Blueprints  Foundations ⌄  Agents ⌄  Devsloka ⌄  ◔ ☼ Star] │
 ├──────────────┬─────────────────────────────────────────┬──────────────────────┤
 │ DocsNav      │ DocsPage <main id="main-content">       │ TableOfContents      │
 │ (w-sidebar,  │   <article max-w-content>               │ (w-toc, sticky,      │
@@ -22,14 +24,13 @@ design-system components itself.
 │  lg+)        │     DocsSection × n                     │                      │
 └──────────────┴─────────────────────────────────────────┴──────────────────────┘
 ```
-- **Below `lg`:** the sidebar moves into `MobileNav`, a left `Drawer`.
-- **Below `md`:** the main nav moves into that drawer too.
+- **Below `lg`:** the main links and `DocsNav` are in the panel that "Menu" opens under the header, with the Star button.
 - **Below `xl`:** the TOC is hidden.
 
 ## Single sources of truth
 
-- `_config/site.ts`: `SITE` (name, description) and `MAIN_NAV`.
-- `_config/docs-navigation.ts`: `DOCS_NAV`. It feeds the sidebar, the mobile drawer and the `/components` cards.
+- `_config/site.ts`: `SITE` (name, description), `REPO_URL` (the header's Star button), `DEVSLOKA_PRODUCTS` and `MAKER` (header, footer, home banner), and `MAIN_NAV` (header links; an entry with `items` is a dropdown, and each of its pages needs a drawing in `header-tile.tsx`).
+- `_config/docs-navigation.ts`: `DOCS_NAV`. It feeds the sidebar, the phone menu and the `/components` cards.
 - In a page, the `SECTIONS` object feeds both the headings (`DocsSection section={…}`) and the TOC (`toc={Object.values(SECTIONS)}`), so the ids can't drift apart.
 
 ## Adding a component page
@@ -42,7 +43,7 @@ design-system components itself.
    3. **Examples:** one section each for the variants, sizes and states that exist, plus composition (e.g. inside `Field`, with a `Button` trigger via `render`) and controlled usage where relevant.
    4. **Accessibility:** what Base UI handles (keyboard, ARIA), plus what the consumer must provide (labels, titles).
    5. **API:** a table of each exported part, the Base UI part it wraps, and the props we add. Base UI props pass through, so link to the Base UI docs for the rest.
-4. Wrap the page in `<DocsPage title description toc={Object.values(SECTIONS)}>`, with one `<DocsSection section={SECTIONS.x}>` per entry.
+4. Wrap the page in `<DocsPage title description toc={Object.values(SECTIONS)}>`, with one `<DocsSection section={SECTIONS.x}>` per entry. The page is also read as Markdown (`/docs/{slug}.md`): plain `p`, `ul`, `ol`, `h3`, `a`, `CodeBlock` and `ApiTable` come through, anything else is taken for a live preview and skipped.
 5. Then the **API** section as `<ApiTable rows={…} />` from `_components/docs/api-table.tsx` (`{ part, wraps, props }`). Never define a local table.
 6. Use `<ComponentPreview>` for live examples (pass `className` to change the layout, e.g. `flex-col items-stretch max-w-sm mx-auto`). Under each preview, add a `<CodeBlock code={…}>` whose code matches it exactly.
 7. **Every example must work.** Overlays open, menus navigate, forms validate. Triggers compose our `Button` via `render`, never a bare `<button>`.
@@ -108,7 +109,7 @@ Every example for a form control (field, fieldset, form, input, checkbox, checkb
 `/blueprints` shows the 599 examples ported from Origin (MIT, `src/blueprints/LICENSE.md`; keep that notice) rendered with this design system. Rules:
 
 - **Examples are copied, not rewritten, and keep Origin's own look.** Files in `src/blueprints/demos/` keep Origin's JSX and classes. They import `@/blueprints/ui/*`, which are **shims** (Origin's Radix/shadcn API on our primitives) or Origin's own files. The examples may look different from the design system on purpose: Origin is a separate gallery, so when an example needs its own colours or markup, hard-code it there or in its `src/blueprints/ui` file; do not bend the design system to fit. Never remap colours in the examples (an earlier remap collapsed `bg-emerald-100` and `text-emerald-600` into one colour and broke tinted badges).
-- **Origin's colour names** work through `styles/blueprints.css` (shadcn names such as `accent`, `destructive`, `popover`, `card`, plus Tailwind's default palette, backed by `tokens/palette-blueprints.css`). This is an exception to "tokens only" for `/blueprints` code: design-system components never use those names.
+- **Origin's colour names** work through `styles/blueprints.css` (shadcn names such as `accent`, `destructive`, `popover`, `card`); Tailwind's own palette comes from Tailwind. This is an exception to "tokens only" for `/blueprints` code: design-system components never use those names.
 - **Layout comes from Origin's metadata** in `src/blueprints/layout.ts` (`span` 2 or 3 columns, `style` 1 centred or 2 centred text), applied in `blueprint-card.tsx` on a 12-column grid like Origin's own gallery. Without it, inline examples (badges, buttons) sit top-left.
 - **Re-porting:** to refresh from upstream, re-copy the pristine files and apply only: import rewrites (`@/registry/default/ui` to `@/blueprints/ui`, `hooks` to `@/blueprints/hooks`, `lib/utils` to `@/lib/utils`, `components` to `@/blueprints/examples`), the state-attribute renames below, and the hand fixes (accordion `AccordionPrimitive`, two `SelectPrimitive` triggers in other-28/589, calendar-04 `onChange`, emblor import in input-39/57). Never overwrite the shims.
 - **No credit on the page.** The gallery pages do not name or link the upstream project; the MIT notice stays in `src/blueprints/LICENSE.md` and must remain with the code.
@@ -121,7 +122,7 @@ Every example for a form control (field, fieldset, form, input, checkbox, checkb
 
 ## Home page (`/`)
 
-`(marketing)/page.tsx` is an engineering-sheet landing page: the content sits between two vertical hairline rails, each band (`Section`) is closed by a hairline with plus marks where it meets the rails, and `CornerMarks` puts plus / x / star registration marks on card corners (`home/marks.tsx`). Bands: hero (badges, headline, buttons, `HeroDiagram`), "Built for agents" (`AgentCards`: five real `Card`s, each with a looping illustration or the live `VariantCycler`), "The loop" (`Workflow`), the component tiles, a closing call to action. Why it is AI friendly is the message: skill file, tokens, typed variants, one-way imports, Base UI accessibility. The site chrome is shared: `SiteHeader` (logo, `HeaderNav` capsule with a sliding lit pill, Get started, theme switcher) and `SiteFooter` (root layout). Parts live in `_components/home/` and `_components/layout/`:
+`(marketing)/page.tsx` is an engineering-sheet landing page: the content sits between two vertical hairline rails, each band (`Section`) is closed by a hairline with plus marks where it meets the rails, and `CornerMarks` puts plus / x / star registration marks on card corners (`home/marks.tsx`). Bands, in order, all on `bg-background`: hero (`Hero`, with `HeroCorners` and `HeroColour` beside the headline and `HeroStage` below), Tokens (`TokenScroll`, pinned and scrubbed by scrolling), Library (`LibraryBrowser`), Blueprints (`BlueprintsTeaser`), "Built for agents" (`AgentFigures`), "The loop" (`Process`), and `Closing`. Keep section backgrounds plain; decoration that does nothing gets removed. Why it is AI friendly is the message: skill file, tokens, typed variants, one-way imports, Base UI accessibility. The site chrome is shared: `SiteHeader` (`HeaderBar`, `HeaderTools`) and `SiteFooter` (root layout). Parts live in `_components/home/` and `_components/layout/`:
 
 - `hero-diagram.tsx`: decorative looping blueprint SVG (`aria-hidden`, `currentColor` only). One fixed set of shapes tweens between six stages (avatar, badge, switch, button, card, slider) with CSS transitions on `x/y/width/height/rx`; units are 40 = 1u. Choreography (keep it when editing): guides retract fast, the shape morphs with outer, inner, parts, handles and dimensions each a beat later (follow-through), new guides draw on in a stagger (`Draw` = normalised `pathLength` dash, `Fade` for non-lines), then hold. Structure uses in-out easing, the switch/slider thumb (`alt` pose) uses a small overshoot, and nothing pops. The outer frame strokes a top-to-bottom gradient (lit from top). Add a stage with a row in `STAGES` plus its guides in `Guides`. Text inside stroked groups needs `stroke="none"`. Stays on the first stage under reduced motion.
 - `component-tiles.tsx`: built from `DOCS_NAV`, so a new component page appears on the home page automatically. Tiles with a stateless live preview are listed in `LIVE_PREVIEWS`; others get a wireframe. Previews are `inert` and `aria-hidden`, and the title link is stretched over the tile, so there is no interactive element nested in a link.
@@ -138,7 +139,9 @@ Every example for a form control (field, fieldset, form, input, checkbox, checkb
 
 The `npx` command on every component page is real. `app/r/[name]/route.ts` serves a shadcn-compatible registry built from the source tree by `app/_lib/registry.ts`:
 
-- `/r/foundation.json`: `lib`, `icons`, `styles` (minus the Origin-only CSS) and the theme hook, with the npm packages they import.
+- `/r/foundation.json`: `lib`, `icons`, `styles` (minus the Origin-only CSS) and the theme hook, with the npm packages they import. `hooks/index.ts` is trimmed to the hooks in `FOUNDATION_FILES`; to ship another hook, add it there.
+- `/r/registry.json`: the index of every item without file contents. Blueprints carry `meta` (parts used, words shown) for search.
+- `/r/skill.json`: the consumer skill (see agents.md).
 - `/r/{slug}.json`: the files of `components/primitives/{slug}` (or `composites/`), plus a dependency on `foundation`. Files keep their `src/…` path through `target`, so the `@/` imports resolve in a project with `@/* -> src/*`.
 - Every item is prerendered at build time. New component folders appear automatically; a new top-level folder that components import must be added to `FOUNDATION_DIRS`.
 - `registry.ts` reads the source tree with `node:fs`, so it must only run at build time. The site deploys to Cloudflare Workers through OpenNext (see README), where the source tree is not on disk: keep every file read lazy (never at module load), keep the `try/catch` in the route that turns a failed read for an unknown name into a 404, and do not add a runtime code path that needs the filesystem.
