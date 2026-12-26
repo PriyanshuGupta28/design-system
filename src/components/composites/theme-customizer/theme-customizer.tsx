@@ -45,7 +45,7 @@ import {
  * `:root` block with the same overrides to paste into a project.
  * Pair with `CUSTOMIZATION_SCRIPT` in the root layout to avoid a flash.
  */
-export function ThemeCustomizer({ "aria-label": ariaLabel = "Customise theme", className }: ThemeCustomizerProps) {
+export function ThemeCustomizer({ "aria-label": ariaLabel = "Customise theme", className, trigger }: ThemeCustomizerProps) {
   const { customization, update, reset } = useThemeCustomization();
   const { accent, tone, radius } = customization;
   const isDefault =
@@ -60,11 +60,15 @@ export function ThemeCustomizer({ "aria-label": ariaLabel = "Customise theme", c
 
   return (
     <Popover>
-      <PopoverTrigger
-        render={<Button variant="outline" size="icon" aria-label={ariaLabel} className={cn("size-8", className)} />}
-      >
-        <PaletteIcon className="size-4" />
-      </PopoverTrigger>
+      {trigger ? (
+        <PopoverTrigger render={trigger} aria-label={ariaLabel} className={className} />
+      ) : (
+        <PopoverTrigger
+          render={<Button variant="outline" size="icon" aria-label={ariaLabel} className={cn("size-8", className)} />}
+        >
+          <PaletteIcon className="size-4" />
+        </PopoverTrigger>
+      )}
       <PopoverContent align="end" className={customizerPanelVariants()}>
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1">

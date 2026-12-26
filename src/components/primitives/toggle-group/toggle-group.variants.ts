@@ -7,7 +7,7 @@ export const toggleGroupVariants = createVariants({
 
 export const toggleGroupItemVariants = createVariants({
   base: [
-    "inline-flex select-none items-center justify-center gap-2 rounded-sm",
+    "inline-flex select-none items-center justify-center gap-2 rounded-md-inset",
     "text-muted-foreground transition-colors duration-fast ease-standard",
     "hover:not-data-disabled:text-foreground",
     "data-pressed:bg-muted data-pressed:text-foreground",
